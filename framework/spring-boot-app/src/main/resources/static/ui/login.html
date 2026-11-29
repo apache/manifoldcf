@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!--
+ Licensed to the Apache Software Foundation (ASF) under one or more
+ contributor license agreements. See the NOTICE file distributed with
+ this work for additional information regarding copyright ownership.
+ The ASF licenses this file to You under the Apache License, Version 2.0
+ (the "License"); you may not use this file except in compliance with
+ the License. You may obtain a copy of the License at
+
+     http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+      if (sessionStorage.getItem('mcf_v2_auth')) {
+        window.location.replace('/ui/index.html');
+      }
+    } catch (_) {}
+  </script>
+  <title>Sign In — Apache ManifoldCF Admin Console</title>
+  <link rel="icon" type="image/svg+xml" href="/ui/brand-mark.svg">
+  <link rel="stylesheet" href="/ui/styles.css">
+  <script type="module" src="/ui/login.js"></script>
+</head>
+<body class="login-body">
+  <header class="login-topbar">
+    <span id="login-health-pill" class="pill pill-muted">Checking service...</span>
+    <button type="button" id="btn-theme-toggle" class="btn btn-icon theme-toggle" title="Toggle light/dark theme">
+      <span class="theme-opt theme-opt-to-dark">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span class="sr-only">Switch to dark theme</span>
+      </span>
+      <span class="theme-opt theme-opt-to-light">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <span class="sr-only">Switch to light theme</span>
+      </span>
+    </button>
+  </header>
+
+  <main class="login-main">
+    <section class="login-card" aria-labelledby="login-heading">
+      <div class="login-brand">
+        <div class="login-logo-wrap">
+          <img src="/ui/brand-mark.svg" alt="Apache ManifoldCF" width="56" height="56" class="login-brand-mark-img" fetchpriority="high">
+        </div>
+        <div class="login-brand-name">Apache ManifoldCF&trade;</div>
+        <h1 id="login-heading" class="login-heading">Admin Console Sign In</h1>
+        <p class="login-subtitle">Enter your Apache ManifoldCF API credentials to manage connectors, crawl jobs, and reports.</p>
+      </div>
+
+      <div id="login-notice" class="login-alert login-alert-info" role="status" aria-live="polite" hidden>
+        <svg class="login-alert-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span id="login-notice-text"></span>
+      </div>
+      <div id="login-error" class="login-alert login-alert-error" role="alert" aria-live="assertive" hidden>
+        <svg class="login-alert-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="login-error-text"></span>
+      </div>
+
+      <form id="login-page-form" class="login-form" method="post" action="/ui/index.html" aria-labelledby="login-heading">
+        <div class="login-field">
+          <label for="login-username" class="login-label">
+            Username <span class="req-mark" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="login-username"
+            name="username"
+            type="text"
+            class="login-input"
+            autocomplete="username"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="next"
+            required
+            autofocus
+          >
+        </div>
+
+        <div class="login-field">
+          <label for="login-password" class="login-label">
+            Password <span class="req-mark" aria-hidden="true">*</span>
+          </label>
+          <div class="password-wrap">
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              class="login-input"
+              autocomplete="current-password"
+              enterkeyhint="done"
+              required
+            >
+            <button
+              type="button"
+              id="toggle-password"
+              class="password-toggle"
+              aria-pressed="false"
+              aria-label="Show password"
+              aria-describedby="toggle-password-warning"
+            >
+              <svg class="ico-eye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="ico-eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
+          <span id="toggle-password-warning" class="sr-only">Warning: this will display your password on the screen.</span>
+        </div>
+
+        <button type="submit" id="login-submit" class="btn btn-primary login-submit-btn">Sign In</button>
+      </form>
+
+      <footer class="login-footer">
+        <a href="/login.jsp">Legacy JSP Login &rarr;</a>
+        <a href="/mcf-api-service/swagger-ui" target="_blank" rel="noopener">OpenAPI / Swagger UI &nearr;</a>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>

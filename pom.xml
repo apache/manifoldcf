@@ -43,7 +43,7 @@
     <!-- dependency versions -->
     <junit.version>4.12</junit.version>
     <junit-jupiter.version>5.13.4</junit-jupiter.version>
-    <selenium.version>3.13.0</selenium.version>
+    <selenium.version>4.54.0</selenium.version>
     <mockito.version>5.20.0</mockito.version>
     <wiremock.version>3.13.1</wiremock.version>
     <postgresql.version>42.7.4</postgresql.version>
@@ -114,7 +114,8 @@
     <maven.compiler.target>25</maven.compiler.target>
     <maven-antrun-plugin.version>3.2.0</maven-antrun-plugin.version>
     <javaVersion>25</javaVersion>
-    <spring-boot.version>4.0.6</spring-boot.version>
+    <spring-boot.version>4.2.0</spring-boot.version>
+    <springdoc-openapi.version>3.2.1</springdoc-openapi.version>
     <maven-surefire-plugin.version>3.6.0</maven-surefire-plugin.version>
     <maven-failsafe-plugin.version>3.6.0</maven-failsafe-plugin.version>
     <skipTests>false</skipTests>
@@ -133,6 +134,13 @@
 
   <dependencyManagement>
     <dependencies>
+      <dependency>
+        <groupId>org.seleniumhq.selenium</groupId>
+        <artifactId>selenium-bom</artifactId>
+        <version>${selenium.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
       <dependency>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-dependencies</artifactId>

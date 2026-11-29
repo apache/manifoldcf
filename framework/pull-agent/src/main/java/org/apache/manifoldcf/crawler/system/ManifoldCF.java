@@ -2623,7 +2623,7 @@ public class ManifoldCF extends org.apache.manifoldcf.agents.system.ManifoldCF
     // List registered notification connectors
     try
     {
-      IConnectorManager manager = ConnectorManagerFactory.make(tc);
+      INotificationConnectorManager manager = NotificationConnectorManagerFactory.make(tc);
       IResultSet resultSet = manager.getConnectors();
       int j = 0;
       while (j < resultSet.getRowCount())

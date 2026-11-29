@@ -20,7 +20,7 @@
   <!-- Output connectors -->
   <outputconnector name="Null Output" class="org.apache.manifoldcf.agents.output.nullconnector.NullConnector"/>
   <!-- Transformation connectors -->
-  <transformationconnector name="Null Transformation" class="org.apache.manifoldcf.agents.transformation.nullconnector.NullTransformer"/>
+  <transformationconnector name="Null Transformation" class="org.apache.manifoldcf.agents.transformation.nullconnector.NullConnector"/>
   <!-- Repository connectors -->
   <repositoryconnector name="File System" class="org.apache.manifoldcf.crawler.connectors.filesystem.FileConnector"/>
   <!-- Authority connectors -->
