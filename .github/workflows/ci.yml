@@ -22,9 +22,8 @@ on:
   push:
     tags:
       - '*'
-  pull_request:
-    branches:
-      - trunk
+  release:
+    types: [published, prereleased]
   workflow_dispatch:
 
 jobs:
