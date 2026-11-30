@@ -243,7 +243,14 @@ public class MultipartWrapper implements IPostParameters
     if (item.isFormField())
       return null;
 
-    return item.get();
+    try
+    {
+      return item.get();
+    }
+    catch (IOException e)
+    {
+      return null;
+    }
   }
 
   /** Set a parameter value

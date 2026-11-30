@@ -49,7 +49,7 @@
     <postgresql.version>42.7.4</postgresql.version>
     <mysql.version>5.1.47</mysql.version>
     <hsqldb.version>2.6.1</hsqldb.version>
-    <jetty.version>12.1.8</jetty.version>
+    <jetty.version>12.1.10</jetty.version>
     <jetty-jsp-jdt.version>2.3.3</jetty-jsp-jdt.version>
     <jetty-schemas.version>5.0</jetty-schemas.version>
     <mail.version>2.1.3</mail.version>
@@ -61,7 +61,7 @@
     <commons-io.version>2.22.0</commons-io.version>
     <commons-logging.version>1.2</commons-logging.version>
     <commons-collections.version>3.2.2</commons-collections.version>
-    <commons-fileupload.version>2.0.0-M2</commons-fileupload.version>
+    <commons-fileupload.version>2.0.0-M4</commons-fileupload.version>
     <commons-discovery.version>0.5</commons-discovery.version>
     <httpcomponent.httpclient.version>4.5.13</httpcomponent.httpclient.version>
     <httpcomponent.httpcore.version>4.4.15</httpcomponent.httpcore.version>
@@ -85,21 +85,29 @@
     <velocity-engine-core.version>2.3</velocity-engine-core.version>
     <slf4j.version>2.0.13</slf4j.version>
     <jaxb.version>2.2.6</jaxb.version>
-    <zookeeper.version>3.9.1</zookeeper.version>
+    <zookeeper.version>3.9.5</zookeeper.version>
     <xmlbeans.version>5.3.0</xmlbeans.version>
     <poi.version>5.5.1</poi.version>
     <tika.version>4.2.0</tika.version>
-    <jackson.version>2.21.2</jackson.version>
+    <jackson.version>2.21.7</jackson.version>
+    <jackson-annotations.version>2.21</jackson-annotations.version>
+    <commons-lang3.version>3.19.0</commons-lang3.version>
+    <snappy-java.version>1.1.10.9</snappy-java.version>
+    <opennlp.version>1.9.5</opennlp.version>
     <boilerpipe.version>1.1.0</boilerpipe.version>
-    <hadoop.version>3.3.6</hadoop.version>
-    <tomcat.version>10.1.25</tomcat.version>
+    <hadoop.version>3.4.0</hadoop.version>
+    <tomcat.version>10.1.56</tomcat.version>
     <ecj.version>3.39.0</ecj.version>
     <asm.version>9.10</asm.version>
     <json-simple.version>1.1.1</json-simple.version>
     <commons-exec.version>1.3</commons-exec.version>
     <jna.version>5.10.0</jna.version>
     <gson.version>2.8.0</gson.version>
-    <guava.version>21.0</guava.version>
+    <guava.version>33.7.2-jre</guava.version>
+    <wss4j.version>1.6.19</wss4j.version>
+    <resteasy.version>3.14.0.Final</resteasy.version>
+    <kafka.version>3.9.2</kafka.version>
+    <netty.version>4.1.137.Final</netty.version>
     <jsoup.version>1.23.2</jsoup.version>
     <cxf.version>3.5.9</cxf.version>
     <jaxws-ri.version>2.3.2</jaxws-ri.version>
@@ -152,6 +160,31 @@
         <groupId>jakarta.transaction</groupId>
         <artifactId>jakarta.transaction-api</artifactId>
         <version>${jakarta.transaction-api.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.fasterxml.jackson.core</groupId>
+        <artifactId>jackson-core</artifactId>
+        <version>${jackson.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.fasterxml.jackson.core</groupId>
+        <artifactId>jackson-databind</artifactId>
+        <version>${jackson.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.google.guava</groupId>
+        <artifactId>guava</artifactId>
+        <version>${guava.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.xerial.snappy</groupId>
+        <artifactId>snappy-java</artifactId>
+        <version>${snappy-java.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-lang3</artifactId>
+        <version>${commons-lang3.version}</version>
       </dependency>
       <dependency>
         <groupId>org.eclipse.jetty</groupId>

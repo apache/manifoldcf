@@ -464,7 +464,7 @@ class ModernAdminUiBrowserEndToEndTest {
   void gitOpsDiffCardsDashboardCmdKActivityTailI18nSidebarRailAndCleanupWork() throws Exception {
     // 1. GitOps Export & Visual Dry-Run Diff Cards
     navigateTo("config");
-    driver.findElement(By.id("btn-export-load")).click();
+    wait.until(ExpectedConditions.elementToBeClickable(By.id("btn-export-load"))).click();
     wait.until(d -> {
       final String val = d.findElement(By.id("config-editor")).getAttribute("value");
       return val != null && val.contains(repoName);
