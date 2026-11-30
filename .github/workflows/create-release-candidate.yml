@@ -136,7 +136,7 @@ jobs:
       
       - name: Commit and Push
         run: |
-          find . -path '*/target/*' -prune -o -name 'pom.xml' -exec git add {} +
+          git add -u -- pom.xml ':(glob)**/pom.xml'
           git add CHANGES.txt build.xml Dockerfile Dockerfile.spring-boot framework/example-spring-boot/properties.xml framework/spring-boot-app/src/main/resources/properties.xml
           git commit -am "Create ${{ github.event.inputs.releasecandidatetag }} tag for MCF ${{ steps.mavenProjectVersion.outputs.version }}"
           git push
