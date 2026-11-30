@@ -91,7 +91,7 @@
 	<property name="junit-jupiter.version" value="5.13.4"/>
 	<property name="junit-jupiter-platform-commons.version" value="1.13.4"/>
 	<property name="apiguardian.version" value="1.1.2"/>
-    <property name="selenium.version" value="4.21.0"/>
+    <property name="selenium.version" value="4.54.0"/>
     <property name="hamcrest.version" value="1.3"/>
     <property name="log4j12.version" value="1.2.17"/>
     <property name="log4j.version" value="2.25.4"/>
@@ -167,6 +167,8 @@
     <property name="commons-httpclient.version" value="3.1"/>
     <property name="jackson-databind.version" value="2.21.2"/>
     <property name="jackson-annotations.version" value="2.21"/>
+    <property name="spring-boot.version" value="4.2.0"/>
+    <property name="springdoc-openapi.version" value="3.2.1"/>
     <property name="resteasy.client.version" value="3.0.16.Final"/>
     <property name="jsoup.version" value="1.23.2"/>
     <property name="hadoop.version" value="3.3.6"/>
@@ -571,7 +573,71 @@
         <ant dir="framework" target="clean"/>
     </target>
 
-    <target name="build" depends="deliver-connectors"/>
+    <target name="build" depends="deliver-connectors,deliver-spring-boot-app"/>
+
+    <condition property="mvn.executable" value="mvn.cmd" else="mvn">
+      <os family="windows"/>
+    </condition>
+
+    <target name="clean-spring-boot-app">
+      <delete dir="dist/spring-boot-app"/>
+      <delete dir="dist/example-spring-boot"/>
+      <delete file="dist/web/war/mcf-spring-boot-app.war"/>
+      <delete dir="framework/spring-boot-app/target"/>
+    </target>
+
+    <target name="deliver-spring-boot-app" depends="build-spring-boot-app"/>
+
+    <target name="build-spring-boot-app" unless="skip.spring-boot-app" description="Build the Spring Boot 4.2 executable WAR via Maven and deliver it to dist/spring-boot-app, dist/web/war, and dist/example-spring-boot">
+      <exec executable="${mvn.executable}" failonerror="true">
+        <arg value="-pl"/>
+        <arg value="framework/spring-boot-app"/>
+        <arg value="-am"/>
+        <arg value="install"/>
+        <arg value="-DskipTests"/>
+      </exec>
+      <mkdir dir="dist/spring-boot-app"/>
+      <mkdir dir="dist/web/war"/>
+      <mkdir dir="dist/example-spring-boot"/>
+      <copy todir="dist/spring-boot-app" overwrite="true">
+        <fileset dir="framework/spring-boot-app/target">
+          <include name="mcf-spring-boot-app-*.war"/>
+        </fileset>
+        <globmapper from="mcf-spring-boot-app-*.war" to="mcf-spring-boot-app.war"/>
+      </copy>
+      <copy todir="dist/spring-boot-app" overwrite="true">
+        <fileset dir="framework/spring-boot-app/src/main/resources">
+          <include name="properties.xml"/>
+          <include name="connectors.xml"/>
+          <include name="logging.xml"/>
+          <include name="application.properties"/>
+        </fileset>
+      </copy>
+      <copy file="dist/spring-boot-app/mcf-spring-boot-app.war" todir="dist/web/war" overwrite="true"/>
+      <copy todir="dist/example-spring-boot" overwrite="true">
+        <fileset dir="framework/spring-boot-app/src/main/resources">
+          <include name="logging.xml"/>
+          <include name="application.properties"/>
+        </fileset>
+      </copy>
+      <copy todir="dist/example-spring-boot" overwrite="true">
+        <fileset dir="framework/example-spring-boot">
+          <include name="properties.xml"/>
+          <include name="start.sh"/>
+          <include name="start.bat"/>
+          <include name="README.txt"/>
+        </fileset>
+      </copy>
+      <chmod file="dist/example-spring-boot/start.sh" perm="ugo+rx"/>
+    </target>
+
+    <target name="test-spring-boot-app" description="Run the Spring Boot REST API v2 and OpenAPI test suite via Maven">
+      <exec executable="${mvn.executable}" failonerror="true">
+        <arg value="-pl"/>
+        <arg value="framework/spring-boot-app"/>
+        <arg value="test"/>
+      </exec>
+    </target>
     <target name="tmpclean" depends="cleanup-afterbuild"/>
     <target name="buildcln" depends="build,tmpclean"/>
     <target name="javadoc" depends="deliver-connectors-doc"/>
@@ -737,6 +803,10 @@ Useful targets are:
 clean    - Clean the build and distribution areas
 build    - Build executable code, jars, processes, and examples,
            under the 'dist' directory
+build-spring-boot-app - Build the Spring Boot 4.2 REST API v2 / OpenAPI app
+           into 'dist/spring-boot-app' (requires Maven)
+test-spring-boot-app  - Run the Spring Boot REST API v2 / OpenAPI tests
+           (requires Maven)
 buildcln - Same as build, but clean up temp files
 javadoc  - Create the javadocs, under the 'dist/doc' directory
 test     - Compile and run all local tests (HSQLDB)

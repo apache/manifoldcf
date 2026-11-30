@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<!--
+ Licensed to the Apache Software Foundation (ASF) under one or more
+ contributor license agreements. See the NOTICE file distributed with
+ this work for additional information regarding copyright ownership.
+ The ASF licenses this file to You under the Apache License, Version 2.0
+ (the "License"); you may not use this file except in compliance with
+ the License. You may obtain a copy of the License at
+
+     http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+      if (!sessionStorage.getItem('mcf_v2_auth')) {
+        const next = encodeURIComponent(window.location.pathname + window.location.search + window.location.hash);
+        window.location.replace('/ui/login.html?next=' + next);
+      }
+      if (localStorage.getItem('mcf_sidebar_collapsed') === '1') {
+        document.documentElement.classList.add('sidebar-collapsed');
+      }
+    } catch (_) {}
+  </script>
+  <title>Apache ManifoldCF — Admin Console (v2)</title>
+  <link rel="icon" type="image/svg+xml" href="/ui/brand-mark.svg">
+  <link rel="stylesheet" href="/ui/styles.css">
+  <script type="module" src="/ui/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <div class="brand-top-row">
+          <a href="/ui/#dashboard" class="brand-logo-link" title="Apache ManifoldCF">
+            <img src="/ui/brand-mark.svg" alt="" width="34" height="34" class="brand-mark-img" fetchpriority="high">
+            <span class="brand-text">
+              <span class="brand-title">Apache ManifoldCF&trade;</span>
+              <span class="brand-sub" data-i18n="brand.sub">Admin Console &bull; API v2</span>
+            </span>
+          </a>
+          <button type="button" id="btn-sidebar-collapse" class="btn btn-icon sidebar-collapse-btn" title="Collapse sidebar ([)" aria-label="Collapse sidebar">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="nav-list">
+        <button type="button" class="nav-btn active" data-view="dashboard" title="Overview">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span class="nav-label" data-i18n="nav.overview">Overview</span>
+        </button>
+
+        <div class="nav-group" data-i18n="nav.group.outputs">Outputs</div>
+        <button type="button" class="nav-btn" data-view="transformation-connections" title="Transformation Connections">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          <span class="nav-label" data-i18n="nav.transformations">Transformation Connections</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="output-connections" title="Output Connections">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <span class="nav-label" data-i18n="nav.outputs">Output Connections</span>
+        </button>
+
+        <div class="nav-group" data-i18n="nav.group.authorities">Authorities</div>
+        <button type="button" class="nav-btn" data-view="authority-groups" title="Authority Groups">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span class="nav-label" data-i18n="nav.authorityGroups">Authority Groups</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="mapping-connections" title="User Mappings">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span class="nav-label" data-i18n="nav.mappings">User Mappings</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="authority-connections" title="Authority Connections">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="nav-label" data-i18n="nav.authorities">Authority Connections</span>
+        </button>
+
+        <div class="nav-group" data-i18n="nav.group.repositories">Repositories</div>
+        <button type="button" class="nav-btn" data-view="repository-connections" title="Repository Connections">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          <span class="nav-label" data-i18n="nav.repositories">Repository Connections</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="notification-connections" title="Notification Connections">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="nav-label" data-i18n="nav.notifications">Notification Connections</span>
+        </button>
+
+        <div class="nav-group" data-i18n="nav.group.jobs">Jobs</div>
+        <button type="button" class="nav-btn" data-view="jobs" title="List All Jobs">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span class="nav-label" data-i18n="nav.jobs">List All Jobs</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="job-statuses" title="Status & Job Management">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span class="nav-label" data-i18n="nav.jobStatuses">Status &amp; Job Management</span>
+          <span id="nav-running-badge" class="nav-badge" hidden>0</span>
+        </button>
+
+        <div class="nav-group" data-i18n="nav.group.statusReports">Status Reports</div>
+        <button type="button" class="nav-btn" data-view="report-document" title="Document Status">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span class="nav-label" data-i18n="nav.reportDocument">Document Status</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="report-queue" title="Queue Status">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span class="nav-label" data-i18n="nav.reportQueue">Queue Status</span>
+        </button>
+
+        <div class="nav-group" data-i18n="nav.group.historyReports">History Reports</div>
+        <button type="button" class="nav-btn" data-view="report-simple" title="Simple History">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span class="nav-label" data-i18n="nav.reportSimple">Simple History</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="report-maxactivity" title="Maximum Activity">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+          <span class="nav-label" data-i18n="nav.reportMaxActivity">Maximum Activity</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="report-maxbandwidth" title="Maximum Bandwidth">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span class="nav-label" data-i18n="nav.reportMaxBandwidth">Maximum Bandwidth</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="report-result" title="Result Histogram">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="12" y="6" width="3" height="11"/><rect x="17" y="13" width="3" height="4"/></svg>
+          <span class="nav-label" data-i18n="nav.reportResult">Result Histogram</span>
+        </button>
+
+        <div class="nav-group" data-i18n="nav.group.gitops">GitOps</div>
+        <button type="button" class="nav-btn" data-view="config" title="Configuration-as-Code">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span class="nav-label" data-i18n="nav.config">Configuration-as-Code</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/mcf-api-service/swagger-ui" target="_blank" rel="noopener">OpenAPI / Swagger UI &nearr;</a>
+        <a href="https://manifoldcf.apache.org/en_US/release-documentation.html" target="_blank" rel="noopener">Documentation &nearr;</a>
+        <a href="/index.jsp">Legacy JSP Console &nearr;</a>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="btn-menu-toggle" class="btn btn-icon mobile-only" aria-label="Toggle navigation menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 id="view-title" class="view-title" tabindex="-1">Overview</h1>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="btn-command-palette" class="cmd-trigger" title="Quick jump & global search (Cmd/Ctrl+K)">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span data-i18n="topbar.quickJump">Quick Jump</span>
+            <kbd>⌘K</kbd>
+          </button>
+          <button type="button" id="btn-activity-tail" class="btn btn-sm btn-secondary" title="Toggle Live Activity Tail">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <span data-i18n="topbar.activityTail">Activity Tail</span>
+          </button>
+          <button type="button" id="btn-shortcuts" class="btn btn-icon" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">
+            <kbd style="border:0;background:transparent;padding:0;font-weight:700;">?</kbd>
+          </button>
+          <select id="locale-select" class="locale-select" aria-label="Interface language" title="Interface language">
+            <option value="en">EN</option>
+            <option value="es">ES</option>
+            <option value="ja">JA</option>
+            <option value="zh">ZH</option>
+          </select>
+          <button type="button" id="btn-theme-toggle" class="btn btn-icon theme-toggle" title="Toggle light/dark theme">
+            <span class="theme-opt theme-opt-to-dark">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <span class="sr-only">Switch to dark theme</span>
+            </span>
+            <span class="theme-opt theme-opt-to-light">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+              <span class="sr-only">Switch to light theme</span>
+            </span>
+          </button>
+          <span id="health-pill" class="pill pill-muted">Checking health...</span>
+          <span id="auth-user" class="user-label">Not signed in</span>
+          <button type="button" id="btn-signin" class="btn btn-primary" data-i18n="topbar.signIn">Sign In</button>
+          <button type="button" id="btn-signout" class="btn btn-secondary" data-i18n="topbar.signOut" hidden>Sign Out</button>
+        </div>
+      </header>
+
+      <div id="maintenance-banner" class="banner warn" role="alert" hidden>
+        System maintenance is currently underway in Apache ManifoldCF. Write operations may be temporarily restricted.
+      </div>
+      <div id="status-banner" class="banner" role="status" aria-live="polite" hidden></div>
+
+      <main class="content" id="content">
+        <!-- Dashboard View -->
+        <section id="panel-dashboard" class="panel">
+          <div class="hero-card">
+            <div class="hero-copy">
+              <div class="hero-eyebrow" data-i18n="hero.eyebrow">Apache ManifoldCF &bull; Spring Boot 4.2</div>
+              <h2 class="hero-heading" data-i18n="hero.heading">Crawler Control Plane</h2>
+              <p class="hero-sub" data-i18n="hero.sub">Manage connectors, multi-stage pipelines, crawl jobs, status &amp; history reports, and declarative GitOps manifests in one place.</p>
+            </div>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-jump="jobs" data-i18n="hero.manageJobs">+ Manage Jobs</button>
+              <button type="button" class="btn btn-secondary" data-jump="job-statuses" data-i18n="hero.liveStatus">Live Status</button>
+              <button type="button" class="btn btn-secondary" data-jump="config" data-i18n="hero.gitops">GitOps YAML</button>
+            </div>
+          </div>
+
+          <div id="dashboard-onboarding" hidden></div>
+
+          <div class="cards" id="metric-cards"></div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <h2 class="card-title" data-i18n="dashboard.runtimeTitle">Runtime &amp; API Status</h2>
+              <dl class="kv-grid" id="runtime-details"></dl>
+              <div id="heap-meter-wrap" class="heap-meter-wrap" hidden>
+                <div class="heap-meter-head">
+                  <span data-i18n="dashboard.heapLabel">JVM Heap Usage</span>
+                  <span id="heap-meter-label"></span>
+                </div>
+                <div class="heap-meter-track">
+                  <div id="heap-meter-bar" class="heap-meter-bar"></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="sub-header" style="margin-block-start: 0;">
+                <h2 class="card-title" style="margin: 0;" data-i18n="dashboard.recentJobs">Recent Crawl Jobs</h2>
+                <button type="button" class="btn btn-sm" data-jump="job-statuses" data-i18n="dashboard.viewAll">View All &rarr;</button>
+              </div>
+              <div id="dashboard-jobs-list" class="mini-jobs-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Resource & Job Status Table View -->
+        <section id="panel-table" class="panel" hidden>
+          <div class="toolbar">
+            <button type="button" id="btn-refresh" class="btn btn-secondary" data-i18n="toolbar.refresh">Refresh</button>
+            <button type="button" id="btn-create" class="btn btn-primary" data-i18n="toolbar.create">+ Create New</button>
+            <button type="button" id="btn-test-all" class="btn btn-secondary" data-i18n="toolbar.testAll" hidden>Test All Status</button>
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="table-search" type="search" placeholder="Filter table rows..." data-i18n-placeholder="toolbar.searchPlaceholder" aria-label="Filter table rows">
+            </div>
+            <span id="table-count-pill" class="pill pill-muted" hidden></span>
+            <label id="auto-refresh-wrap" class="toolbar-check" hidden>
+              <input type="checkbox" id="auto-refresh-toggle"> <span data-i18n="toolbar.autoRefresh">Auto-refresh (5s)</span>
+            </label>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="resource-table-caption" class="table-wrapper">
+            <table id="resource-table">
+              <caption id="resource-table-caption">Resources</caption>
+              <thead id="resource-thead"></thead>
+              <tbody id="resource-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Status & History Reports View -->
+        <section id="panel-report" class="panel" hidden>
+          <form id="report-form" class="card report-filters">
+            <div class="report-quick-bar" id="report-quick-bar" hidden>
+              <span class="quick-bar-label">Quick Range:</span>
+              <div class="chip-group" id="report-range-presets">
+                <button type="button" class="chip-btn" data-range="15m">15m</button>
+                <button type="button" class="chip-btn active" data-range="1h">1h</button>
+                <button type="button" class="chip-btn" data-range="24h">24h</button>
+                <button type="button" class="chip-btn" data-range="7d">7d</button>
+                <button type="button" class="chip-btn" data-range="all">All Time</button>
+              </div>
+              <button type="button" id="btn-report-errors-only" class="chip-btn chip-danger" data-i18n="report.errorsOnly">Errors Only</button>
+            </div>
+
+            <div class="quick-fields">
+              <label class="field">
+                <span>Repository Connection</span>
+                <select id="report-conn" required></select>
+              </label>
+
+              <div class="field" id="report-job-wrap" hidden>
+                <span>Jobs Filter (multi-select)</span>
+                <details class="multi-picker" id="report-job-picker">
+                  <summary class="multi-picker-summary" id="report-job-summary">(All jobs)</summary>
+                  <div class="multi-picker-menu" id="report-job-list"></div>
+                </details>
+              </div>
+
+              <div class="field" id="report-activity-wrap" hidden>
+                <span>Activities Filter (multi-select)</span>
+                <details class="multi-picker" id="report-activity-picker">
+                  <summary class="multi-picker-summary" id="report-activity-summary">(All activities)</summary>
+                  <div class="multi-picker-menu" id="report-activity-list"></div>
+                </details>
+              </div>
+
+              <label class="field">
+                <span id="report-filter-label">Identifier / Entity Regexp</span>
+                <input id="report-filter" type="text" placeholder="e.g. .*\.txt or .*mcf-test.* (full-string regex)">
+              </label>
+
+              <div class="field" id="report-state-wrap" hidden>
+                <span>Document States (multi-select)</span>
+                <details class="multi-picker" id="report-state-picker">
+                  <summary class="multi-picker-summary" id="report-state-summary">(All states)</summary>
+                  <div class="multi-picker-menu" id="report-state-list">
+                    <label><input type="checkbox" value="neverprocessed"> Never processed</label>
+                    <label><input type="checkbox" value="previouslyprocessed"> Previously processed</label>
+                    <label><input type="checkbox" value="outofscope"> Out of scope</label>
+                  </div>
+                </details>
+              </div>
+
+              <div class="field" id="report-status-wrap" hidden>
+                <span>Document Statuses (multi-select)</span>
+                <details class="multi-picker" id="report-status-picker">
+                  <summary class="multi-picker-summary" id="report-status-summary">(All statuses)</summary>
+                  <div class="multi-picker-menu" id="report-status-list">
+                    <label><input type="checkbox" value="inactive"> Inactive</label>
+                    <label><input type="checkbox" value="processing"> Processing</label>
+                    <label><input type="checkbox" value="expiring"> Expiring</label>
+                    <label><input type="checkbox" value="deleting"> Deleting</label>
+                    <label><input type="checkbox" value="readyforprocessing"> Ready for processing</label>
+                    <label><input type="checkbox" value="readyforexpiration"> Ready for expiration</label>
+                    <label><input type="checkbox" value="waitingforprocessing"> Waiting for processing</label>
+                    <label><input type="checkbox" value="waitingforexpiration"> Waiting for expiration</label>
+                    <label><input type="checkbox" value="waitingforever"> Waiting forever</label>
+                    <label><input type="checkbox" value="hopcountexceeded"> Hopcount exceeded</label>
+                  </div>
+                </details>
+              </div>
+
+              <label class="field" id="report-offset-wrap" hidden>
+                <span>Active Time Offset (minutes)</span>
+                <input id="report-offset" type="number" placeholder="0 (now)">
+              </label>
+
+              <label class="field" id="report-start-wrap" hidden>
+                <span>Start Time</span>
+                <input id="report-start" type="datetime-local">
+              </label>
+              <label class="field" id="report-end-wrap" hidden>
+                <span>End Time</span>
+                <input id="report-end" type="datetime-local">
+              </label>
+              <label class="field" id="report-resultcode-wrap" hidden>
+                <span>Result Code Regexp</span>
+                <input id="report-resultcode" type="text" placeholder="e.g. OK|ERROR">
+              </label>
+              <label class="field" id="report-idbucket-wrap" hidden>
+                <span>ID Bucket Regexp</span>
+                <input id="report-idbucket" type="text" value="()">
+              </label>
+              <label class="field" id="report-rcbucket-wrap" hidden>
+                <span>Result Code Bucket Regexp</span>
+                <input id="report-rcbucket" type="text" value="(.*)">
+              </label>
+              <label class="field" id="report-interval-wrap" hidden>
+                <span>Window Interval (ms)</span>
+                <input id="report-interval" type="number" value="300000" min="1000">
+              </label>
+              <label class="field">
+                <span>Rows per Page</span>
+                <input id="report-rows" type="number" value="20" min="1" max="500">
+              </label>
+            </div>
+            <div class="toolbar" style="margin-block-end: 0;">
+              <button type="submit" class="btn btn-primary" data-i18n="report.run">Run Report</button>
+              <label class="toolbar-check">
+                <input type="checkbox" id="report-insensitive"> Case-insensitive regex
+              </label>
+              <label class="toolbar-check">
+                <input type="checkbox" id="report-show-chart" checked> <span data-i18n="report.toggleChart">Show Chart</span>
+              </label>
+              <button type="button" id="report-export-csv" class="btn btn-secondary btn-sm" data-i18n="report.exportCsv" disabled>Export CSV</button>
+              <button type="button" id="report-export-json" class="btn btn-secondary btn-sm" data-i18n="report.exportJson" disabled>Export JSON</button>
+              <button type="button" id="report-prev" class="btn btn-secondary" disabled>&larr; Previous</button>
+              <button type="button" id="report-next" class="btn btn-secondary" disabled>Next &rarr;</button>
+              <span id="report-page-info" class="user-label"></span>
+            </div>
+          </form>
+
+          <div id="report-chart-host" style="margin-block-start: 1rem;" hidden></div>
+
+          <div tabindex="0" role="region" aria-labelledby="report-table-caption" class="table-wrapper" style="margin-block-start: 1rem;">
+            <table id="report-table">
+              <caption id="report-table-caption">Report Results</caption>
+              <thead id="report-thead"></thead>
+              <tbody id="report-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Configuration-as-Code View -->
+        <section id="panel-config" class="panel" hidden>
+          <div class="toolbar">
+            <label for="config-format">Format:</label>
+            <select id="config-format">
+              <option value="yaml" selected>YAML</option>
+              <option value="json">JSON</option>
+            </select>
+            <button type="button" id="btn-export-load" class="btn btn-secondary" data-i18n="config.load">Load Current Topology</button>
+            <button type="button" id="btn-export-download" class="btn btn-secondary" data-i18n="config.download">Download</button>
+            <button type="button" id="btn-config-copy" class="btn btn-secondary" data-i18n="config.copy">Copy</button>
+            <button type="button" id="btn-config-upload" class="btn btn-secondary">Upload File</button>
+            <input type="file" id="config-file-input" accept=".yaml,.yml,.json,text/yaml,application/json" hidden>
+            <button type="button" id="btn-import-dryrun" class="btn btn-secondary" data-i18n="config.dryRun">Dry-Run Import</button>
+            <button type="button" id="btn-import-apply" class="btn btn-primary" data-i18n="config.apply">Apply Import</button>
+          </div>
+          <div id="config-dropzone" class="config-dropzone">
+            <label for="config-editor" class="sr-only">Declarative topology manifest</label>
+            <textarea id="config-editor" class="code-editor" rows="18" spellcheck="false"
+                      placeholder="Click 'Load Current Topology' to export, drag &amp; drop a .yaml/.json file here, or paste a manifest to import..."></textarea>
+          </div>
+          <div id="config-diff-cards" class="gitops-diff-box" hidden></div>
+          <details id="config-raw-details" class="view-details-raw" hidden>
+            <summary>Raw Import Response JSON</summary>
+            <pre id="config-result" class="code-output"></pre>
+          </details>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Live Activity Tail Drawer -->
+  <section id="activity-drawer" class="activity-drawer" aria-label="Live Activity Tail" hidden>
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <strong>Live Activity Tail</strong>
+        <select id="tail-conn" aria-label="Repository connection for live activity"></select>
+        <label class="toolbar-check">
+          <input type="checkbox" id="tail-live-toggle" checked> Live (5s)
+        </label>
+      </div>
+      <div class="row-actions">
+        <button type="button" id="tail-refresh" class="btn btn-sm">Refresh</button>
+        <button type="button" id="tail-clear" class="btn btn-sm">Clear</button>
+        <button type="button" id="tail-close" class="btn btn-sm">Close</button>
+      </div>
+    </div>
+    <div id="tail-list" class="tail-list" role="log" aria-live="polite"></div>
+  </section>
+
+  <!-- Sign-In Modal (fallback) -->
+  <dialog id="login-dialog" aria-labelledby="login-dialog-title">
+    <h1 id="login-dialog-title">Sign In to ManifoldCF API v2</h1>
+    <p class="dialog-hint">Credentials are verified via HTTP Basic Auth against ManifoldCF's configured authenticator.</p>
+    <form id="login-form">
+      <label class="field">
+        <span>Username</span>
+        <input id="login-username" name="username" type="text" autocomplete="username" required autofocus>
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <p id="login-error" class="error-text" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" id="login-cancel" class="btn btn-secondary">Cancel</button>
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- View Resource Detail Modal -->
+  <dialog id="view-dialog" class="dialog-wide" closedby="any" aria-labelledby="view-dialog-title">
+    <h1 id="view-dialog-title">Resource Details</h1>
+    <div id="view-pipeline-diagram" class="pipeline-box" hidden></div>
+    <div id="view-summary" class="view-summary" hidden></div>
+    <div id="view-connector-html" class="connector-ui-host" hidden></div>
+    <details id="view-raw-details" class="view-details-raw">
+      <summary>Raw JSON</summary>
+      <pre id="view-json" class="code-output"></pre>
+    </details>
+    <div class="dialog-actions" id="view-dialog-actions">
+      <div id="view-extra-actions" class="row-actions" style="margin-inline-end: auto;"></div>
+      <button type="button" id="view-close" class="btn btn-primary" autofocus>Close</button>
+    </div>
+  </dialog>
+
+  <!-- Tabbed Create / Edit Resource Modal (Connections & Jobs) -->
+  <dialog id="editor-dialog" class="dialog-wide" closedby="any" aria-labelledby="editor-dialog-title">
+    <h1 id="editor-dialog-title">Create Resource</h1>
+    <div class="tab-bar" id="editor-tabs" role="tablist"></div>
+
+    <form id="editor-form">
+      <!-- Connection Tab 1: Name & Type -->
+      <div class="tab-panel" data-tab="conn-general" hidden>
+        <div class="quick-fields">
+          <label class="field">
+            <span>Name</span>
+            <input id="conn-name" type="text" placeholder="e.g. MyConnection">
+          </label>
+          <label class="field">
+            <span>Description</span>
+            <input id="conn-desc" type="text" placeholder="Optional description">
+          </label>
+          <label class="field" id="conn-class-wrap">
+            <span>Connector Class</span>
+            <select id="conn-class"></select>
+          </label>
+          <label class="field" id="conn-authgroup-wrap" hidden>
+            <span>Authority Group</span>
+            <select id="conn-authgroup"></select>
+          </label>
+          <label class="field" id="conn-authdomain-wrap" hidden>
+            <span>Authorization Domain</span>
+            <select id="conn-authdomain"></select>
+          </label>
+          <label class="field" id="conn-prereq-wrap" hidden>
+            <span>Prerequisite User Mapping</span>
+            <select id="conn-prereq"></select>
+          </label>
+        </div>
+      </div>
+
+      <!-- Connection Tab 2: Throttling -->
+      <div class="tab-panel" data-tab="conn-throttling" hidden>
+        <div class="quick-fields">
+          <label class="field">
+            <span>Max Connections</span>
+            <input id="conn-maxconn" type="number" value="10" min="1" max="1000">
+          </label>
+        </div>
+        <div class="sub-header">
+          <strong>Throttle Bins</strong>
+          <button type="button" id="btn-add-throttle" class="btn btn-sm">+ Add Throttle</button>
+        </div>
+        <div id="conn-throttles-list" class="dynamic-list"></div>
+      </div>
+
+      <!-- Connection Tab 3: Connector Parameters -->
+      <div class="tab-panel" data-tab="conn-params" hidden>
+        <div class="sub-header">
+          <strong>Connector Configuration Parameters</strong>
+          <button type="button" id="btn-add-param" class="btn btn-sm">+ Add Parameter</button>
+        </div>
+        <div id="conn-params-list" class="dynamic-list"></div>
+      </div>
+
+      <!-- Job Tab 1: Name & Pipeline -->
+      <div class="tab-panel" data-tab="job-general" hidden>
+        <div class="quick-fields">
+          <label class="field">
+            <span>Job Description</span>
+            <input id="job-description" type="text" placeholder="e.g. File System Crawl">
+          </label>
+          <label class="field">
+            <span>Repository Connection</span>
+            <select id="job-repo"></select>
+          </label>
+          <label class="field">
+            <span>Start Method</span>
+            <select id="job-start-mode">
+              <option value="manual">Start manually</option>
+              <option value="schedule window start">Start when schedule window starts</option>
+              <option value="schedule window anytime">Start even inside a schedule window</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Priority (1–10)</span>
+            <input id="job-priority" type="number" value="5" min="1" max="10">
+          </label>
+        </div>
+        <div id="job-pipeline-diagram" class="pipeline-box"></div>
+        <div class="sub-header">
+          <strong>Pipeline Stages (Transformations &amp; Outputs)</strong>
+          <div class="row-actions">
+            <button type="button" id="btn-add-transform-stage" class="btn btn-sm">+ Transformation</button>
+            <button type="button" id="btn-add-output-stage" class="btn btn-sm btn-primary">+ Output</button>
+          </div>
+        </div>
+        <div id="job-pipeline-list" class="dynamic-list"></div>
+        <div class="sub-header" style="margin-block-start: 0.75rem;">
+          <strong>Notifications</strong>
+          <button type="button" id="btn-add-notification" class="btn btn-sm">+ Notification</button>
+        </div>
+        <div id="job-notifications-list" class="dynamic-list"></div>
+      </div>
+
+      <!-- Job Tab 2: Scheduling -->
+      <div class="tab-panel" data-tab="job-schedule" hidden>
+        <div class="quick-fields">
+          <label class="field">
+            <span>Schedule Type (Run Mode)</span>
+            <select id="job-run-mode">
+              <option value="scan once">Scan every document once</option>
+              <option value="continuous">Rescan documents dynamically (continuous)</option>
+            </select>
+          </label>
+          <div class="field">
+            <span>Recrawl Interval</span>
+            <div class="duration-input-group">
+              <input id="job-recrawl-val" type="number" min="0" value="24" aria-label="Recrawl interval value">
+              <select id="job-recrawl-unit" aria-label="Recrawl interval unit">
+                <option value="min">Minutes</option>
+                <option value="hr" selected>Hours</option>
+                <option value="day">Days</option>
+                <option value="infinite">Never (Infinite)</option>
+              </select>
+              <input id="job-recrawl" type="hidden" value="86400000">
+            </div>
+          </div>
+          <div class="field">
+            <span>Max Recrawl Interval</span>
+            <div class="duration-input-group">
+              <input id="job-max-recrawl-val" type="number" min="0" value="" aria-label="Max recrawl interval value">
+              <select id="job-max-recrawl-unit" aria-label="Max recrawl interval unit">
+                <option value="min">Minutes</option>
+                <option value="hr">Hours</option>
+                <option value="day">Days</option>
+                <option value="infinite" selected>Never (Infinite)</option>
+              </select>
+              <input id="job-max-recrawl" type="hidden" value="infinite">
+            </div>
+          </div>
+          <div class="field">
+            <span>Expiration Interval</span>
+            <div class="duration-input-group">
+              <input id="job-expiration-val" type="number" min="0" value="" aria-label="Expiration interval value">
+              <select id="job-expiration-unit" aria-label="Expiration interval unit">
+                <option value="min">Minutes</option>
+                <option value="hr">Hours</option>
+                <option value="day">Days</option>
+                <option value="infinite" selected>Never (Infinite)</option>
+              </select>
+              <input id="job-expiration" type="hidden" value="infinite">
+            </div>
+          </div>
+          <div class="field">
+            <span>Reseed Interval</span>
+            <div class="duration-input-group">
+              <input id="job-reseed-val" type="number" min="0" value="60" aria-label="Reseed interval value">
+              <select id="job-reseed-unit" aria-label="Reseed interval unit">
+                <option value="min" selected>Minutes</option>
+                <option value="hr">Hours</option>
+                <option value="day">Days</option>
+                <option value="infinite">Never (Infinite)</option>
+              </select>
+              <input id="job-reseed" type="hidden" value="3600000">
+            </div>
+          </div>
+        </div>
+        <div class="sub-header">
+          <strong>Schedule Windows</strong>
+          <div class="row-actions">
+            <button type="button" class="chip-btn" data-sched-preset="nightly">+ Nightly 02:00</button>
+            <button type="button" class="chip-btn" data-sched-preset="weekdays">+ Weekdays 09:00</button>
+            <button type="button" class="chip-btn" data-sched-preset="weekends">+ Weekends</button>
+            <button type="button" id="btn-add-schedule" class="btn btn-sm">+ Custom Window</button>
+          </div>
+        </div>
+        <div id="job-schedules-list" class="dynamic-list"></div>
+      </div>
+
+      <!-- Job Tab 3: Hop Filters & Paths -->
+      <div class="tab-panel" data-tab="job-spec" hidden>
+        <div class="quick-fields">
+          <label class="field">
+            <span>Hopcount Mode</span>
+            <select id="job-hopcount-mode">
+              <option value="accurate">Delete unreachable documents (accurate)</option>
+              <option value="no delete">Keep unreachable documents, for now (no delete)</option>
+              <option value="keep unreachable">Keep unreachable documents, forever</option>
+            </select>
+          </label>
+        </div>
+        <div id="job-hopfilters-wrap" hidden>
+          <div class="sub-header">
+            <strong>Max Hop Count by Link Type (leave blank for unlimited)</strong>
+          </div>
+          <div id="job-hopfilters-list" class="dynamic-list"></div>
+        </div>
+        <div class="sub-header">
+          <strong>Quick Repository Paths (File System fallback)</strong>
+          <button type="button" id="btn-add-path" class="btn btn-sm">+ Add Path</button>
+        </div>
+        <div id="job-paths-list" class="dynamic-list"></div>
+      </div>
+
+      <!-- Dynamic Connector-Specific Panel (Connection Config & Job Spec Tabs) -->
+      <div class="tab-panel" data-tab="connector-native" hidden>
+        <p id="connector-ui-status" class="dialog-hint" hidden></p>
+        <div id="connector-ui-host" class="connector-ui-host"></div>
+        <div id="connector-ui-scripts" hidden></div>
+      </div>
+
+      <!-- Shared Tab: Advanced JSON -->
+      <div class="tab-panel" data-tab="json" hidden>
+        <label class="field">
+          <span>Full JSON Payload (synchronized with form tabs)</span>
+          <textarea id="editor-json" class="code-editor" rows="15" spellcheck="false" required></textarea>
+        </label>
+      </div>
+
+      <p id="editor-error" class="error-text" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" id="editor-cancel" class="btn btn-secondary">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirmation Modal (Delete & Maintenance Actions) -->
+  <dialog id="confirm-dialog" aria-labelledby="confirm-dialog-title">
+    <h1 id="confirm-dialog-title">Confirm Action</h1>
+    <p id="confirm-message"></p>
+    <form method="dialog" class="dialog-actions">
+      <button value="cancel" class="btn btn-secondary" autofocus>Cancel</button>
+      <button id="confirm-ok-btn" value="confirm" class="btn btn-danger">Confirm</button>
+    </form>
+  </dialog>
+
+  <!-- Quick Command Palette & Global Entity Search (Cmd/Ctrl+K) -->
+  <dialog id="command-dialog" closedby="any" aria-labelledby="command-dialog-title">
+    <h1 id="command-dialog-title" class="sr-only">Quick Command Palette</h1>
+    <div class="cmd-input-wrap">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="command-input" type="search" placeholder="Search views, connections, jobs, reports, or actions..." autocomplete="off" autofocus>
+      <kbd>ESC</kbd>
+    </div>
+    <div id="command-results" class="cmd-results" role="listbox"></div>
+  </dialog>
+
+  <!-- Keyboard Shortcuts Modal (?) -->
+  <dialog id="shortcuts-dialog" closedby="any" aria-labelledby="shortcuts-dialog-title">
+    <h1 id="shortcuts-dialog-title">Keyboard Shortcuts</h1>
+    <dl class="shortcuts-grid">
+      <dt><kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd></dt><dd>Open Quick Jump &amp; Global Entity Search</dd>
+      <dt><kbd>?</kbd></dt><dd>Show Keyboard Shortcuts</dd>
+      <dt><kbd>[</kbd></dt><dd>Collapse / Expand Sidebar Icon Rail</dd>
+      <dt><kbd>r</kbd></dt><dd>Refresh current view</dd>
+      <dt><kbd>g</kbd> then <kbd>d</kbd></dt><dd>Go to Overview Dashboard</dd>
+      <dt><kbd>g</kbd> then <kbd>j</kbd></dt><dd>Go to List All Jobs</dd>
+      <dt><kbd>g</kbd> then <kbd>s</kbd></dt><dd>Go to Status &amp; Job Management</dd>
+      <dt><kbd>g</kbd> then <kbd>r</kbd></dt><dd>Go to Simple History Report</dd>
+      <dt><kbd>g</kbd> then <kbd>c</kbd></dt><dd>Go to Configuration-as-Code (GitOps)</dd>
+    </dl>
+    <div class="dialog-actions">
+      <button type="button" id="shortcuts-close" class="btn btn-primary" autofocus>Close</button>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification Stack (popover="manual") & Screen Reader Live Fallback -->
+  <p class="sr-only">Notifications</p>
+  <div id="toast-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast-region" class="toast-region" role="region" aria-label="Notifications"></div>
+</body>
+</html>

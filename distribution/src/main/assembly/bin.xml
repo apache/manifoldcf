@@ -64,6 +64,7 @@
         <include>org.apache.manifoldcf:mcf-authority-service</include>
         <include>org.apache.manifoldcf:mcf-crawler-ui</include>
         <include>org.apache.manifoldcf:mcf-combined-service</include>
+        <include>org.apache.manifoldcf:mcf-spring-boot-app</include>
       </includes>
       <binaries>
         <outputDirectory>web/war</outputDirectory>
@@ -208,6 +209,41 @@
   </dependencySets>
 
   <fileSets>
+    <fileSet>
+      <directory>${project.basedir}/../framework/spring-boot-app/src/main/resources</directory>
+      <outputDirectory>spring-boot-app</outputDirectory>
+      <includes>
+        <include>properties.xml</include>
+        <include>connectors.xml</include>
+        <include>logging.xml</include>
+        <include>application.properties</include>
+      </includes>
+    </fileSet>
+    <fileSet>
+      <directory>${project.basedir}/../framework/spring-boot-app/src/main/resources</directory>
+      <outputDirectory>example-spring-boot</outputDirectory>
+      <includes>
+        <include>logging.xml</include>
+        <include>application.properties</include>
+      </includes>
+    </fileSet>
+    <fileSet>
+      <directory>${project.basedir}/../framework/example-spring-boot</directory>
+      <outputDirectory>example-spring-boot</outputDirectory>
+      <includes>
+        <include>start.sh</include>
+      </includes>
+      <fileMode>0755</fileMode>
+    </fileSet>
+    <fileSet>
+      <directory>${project.basedir}/../framework/example-spring-boot</directory>
+      <outputDirectory>example-spring-boot</outputDirectory>
+      <includes>
+        <include>properties.xml</include>
+        <include>start.bat</include>
+        <include>README.txt</include>
+      </includes>
+    </fileSet>
     <!-- Root files -->
     <fileSet>
       <directory>..</directory>

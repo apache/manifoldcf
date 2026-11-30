@@ -50,14 +50,27 @@ mvn clean install
 
 ## 🐳 Docker Quickstart
 
-Pull and run the official Apache ManifoldCF container:
+Apache ManifoldCF publishes two image variants under the official `apache/manifoldcf` repository:
+
+### Classic Jetty / Multiprocess Distribution (default)
 
 ```bash
 docker pull apache/manifoldcf:2.31
 docker run -d -p 8345:8345 --name manifoldcf apache/manifoldcf:2.31
 ```
 
-Access the UI at `http://localhost:8345/mcf-crawler-ui`.
+Access the Crawler-UI at `http://localhost:8345/mcf-crawler-ui`.
+
+### Spring Boot Distribution (2.32+)
+
+Slim image powered by the unified Spring Boot 4.2 executable WAR with the Modern Admin Console UI, REST API v2 (OpenAPI 3.x / Swagger UI / GitOps config), Actuator health probes, and legacy Crawler-UI / REST API v1 / Authority Service compatibility:
+
+```bash
+docker pull apache/manifoldcf:2.32-spring-boot
+docker run -d -p 8345:8345 --name manifoldcf-spring-boot apache/manifoldcf:2.32-spring-boot
+```
+
+Access the Modern UI at `http://localhost:8345/ui/`, Swagger UI at `http://localhost:8345/mcf-api-service/swagger-ui`, and legacy Crawler-UI at `http://localhost:8345/index.jsp`. See [src/main/docker/spring-boot/README.md](src/main/docker/spring-boot/README.md) for local build and configuration details.
 
 ---
 

@@ -1028,6 +1028,8 @@ public class DBInterfaceHSQLDB extends Database implements IDBInterface
   */
   public String constructRegexpClause(String column, String regularExpression, boolean caseInsensitive)
   {
+    if (caseInsensitive)
+      return "REGEXP_MATCHES(CAST("+column+" AS VARCHAR(4096)),'(?i)'||"+regularExpression+")";
     return "REGEXP_MATCHES(CAST("+column+" AS VARCHAR(4096)),"+regularExpression+")";
   }
 
@@ -1041,6 +1043,8 @@ public class DBInterfaceHSQLDB extends Database implements IDBInterface
   */
   public String constructSubstringClause(String column, String regularExpression, boolean caseInsensitive)
   {
+    if (caseInsensitive)
+      return "REGEXP_SUBSTRING(CAST("+column+" AS VARCHAR(4096)),'(?i)'||"+regularExpression+")";
     return "REGEXP_SUBSTRING(CAST("+column+" AS VARCHAR(4096)),"+regularExpression+")";
   }
 
@@ -1085,74 +1089,61 @@ public class DBInterfaceHSQLDB extends Database implements IDBInterface
   public String constructDistinctOnClause(List outputParameters, String baseQuery, List baseParameters,
     String[] distinctFields, String[] orderFields, boolean[] orderFieldsAscending, Map<String,String> otherFields)
   {
-    // For HSQLDB, we want to generate the following:
-    // WITH ct01 ( ... otherfields ... ) AS ( ... baseQuery ... )
-    //   SELECT * FROM (SELECT DISTINCT ... distinctFields ... FROM ct01) AS ct02,
-    //   LATERAL ( SELECT ... otherfields ... FROM ct01 WHERE ... distinctFields = ct02.distinctField ... ORDER BY ... order by ... LIMIT 1) AS ct03
-    //
-    
-    // Copy arguments
-    if (baseParameters != null)
-      outputParameters.addAll(baseParameters);
+    // For HSQLDB (both 2.6.x and 2.7.x), avoid wrapping a WITH CTE inside a derived table
+    // (which triggers S1000 General error in HSQLDB 2.7.x when baseQuery contains a UNION).
+    // Instead, use a direct LATERAL join over the base query:
+    //   SELECT * FROM (SELECT DISTINCT txxx2.<col> AS <distinctField>, ... FROM (<baseQuery>) txxx2) AS txxx3,
+    //   LATERAL (SELECT txxx2b.<col> AS <otherField>, ... FROM (<baseQuery>) txxx2b
+    //            WHERE txxx2b.<col> = txxx3.<distinctField> ... ORDER BY ... LIMIT 1) AS txxx4
 
-    StringBuilder sb = new StringBuilder("WITH txxx1 (");
-    boolean needComma = false;
-    Iterator<String> iter = otherFields.keySet().iterator();
-    while (iter.hasNext())
+    // Copy arguments twice (once for txxx2, once for txxx2b)
+    if (baseParameters != null)
     {
-      String fieldName = iter.next();
-      if (needComma)
-        sb.append(",");
-      sb.append(fieldName);
-      needComma = true;
+      outputParameters.addAll(baseParameters);
+      outputParameters.addAll(baseParameters);
     }
-    sb.append(") AS (SELECT ");
-    needComma = false;
-    iter = otherFields.keySet().iterator();
-    while (iter.hasNext())
-    {
-      String fieldName = iter.next();
-      String columnValue = otherFields.get(fieldName);
-      if (needComma)
-        sb.append(",");
-      needComma = true;
-      sb.append("txxx2.").append(columnValue).append(" AS ").append(fieldName);
-    }
-    sb.append(" FROM (").append(baseQuery).append(") txxx2)");
-    sb.append(" SELECT * FROM (SELECT DISTINCT ");
+
+    StringBuilder sb = new StringBuilder("SELECT * FROM (SELECT DISTINCT ");
     Map<String,String> distinctMap = new HashMap<String,String>();
     int i = 0;
     while (i < distinctFields.length)
     {
       String distinctField = distinctFields[i];
+      String columnValue = otherFields.get(distinctField);
+      if (columnValue == null)
+        columnValue = distinctField;
       if (i > 0)
         sb.append(",");
-      sb.append(distinctField);
+      sb.append("txxx2.").append(columnValue).append(" AS ").append(distinctField);
       distinctMap.put(distinctField,distinctField);
       i++;
     }
-    sb.append(" FROM txxx1) AS txxx3, LATERAL (SELECT ");
-    iter = otherFields.keySet().iterator();
-    needComma = false;
+    sb.append(" FROM (").append(baseQuery).append(") txxx2) AS txxx3, LATERAL (SELECT ");
+    Iterator<String> iter = otherFields.keySet().iterator();
+    boolean needComma = false;
     while (iter.hasNext())
     {
       String fieldName = iter.next();
       if (distinctMap.get(fieldName) == null)
       {
+        String columnValue = otherFields.get(fieldName);
         if (needComma)
           sb.append(",");
         needComma = true;
-        sb.append(fieldName);
+        sb.append("txxx2b.").append(columnValue).append(" AS ").append(fieldName);
       }
     }
-    sb.append(" FROM txxx1 WHERE ");
+    sb.append(" FROM (").append(baseQuery).append(") txxx2b WHERE ");
     i = 0;
     while (i < distinctFields.length)
     {
       String distinctField = distinctFields[i];
+      String columnValue = otherFields.get(distinctField);
+      if (columnValue == null)
+        columnValue = distinctField;
       if (i > 0)
         sb.append(" AND ");
-      sb.append(distinctField).append("=txxx3.").append(distinctField);
+      sb.append("txxx2b.").append(columnValue).append("=txxx3.").append(distinctField);
       i++;
     }
     if (distinctFields.length > 0 || orderFields.length > 0)
@@ -1162,18 +1153,26 @@ public class DBInterfaceHSQLDB extends Database implements IDBInterface
       i = 0;
       while (i < distinctFields.length)
       {
+        String distinctField = distinctFields[i];
+        String columnValue = otherFields.get(distinctField);
+        if (columnValue == null)
+          columnValue = distinctField;
         if (k > 0)
           sb.append(",");
-        sb.append(distinctFields[i]).append(" ASC");
+        sb.append("txxx2b.").append(columnValue).append(" ASC");
         k++;
         i++;
       }
       i = 0;
       while (i < orderFields.length)
       {
+        String orderField = orderFields[i];
+        String columnValue = otherFields.get(orderField);
+        if (columnValue == null)
+          columnValue = orderField;
         if (k > 0)
           sb.append(",");
-        sb.append(orderFields[i]).append(" ");
+        sb.append("txxx2b.").append(columnValue).append(" ");
         if (orderFieldsAscending[i])
           sb.append("ASC");
         else

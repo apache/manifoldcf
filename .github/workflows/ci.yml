@@ -42,6 +42,38 @@ jobs:
           java-version: '25'
           distribution: 'temurin'
           architecture: x64
+          cache: maven
 
       - name: Ant Build and Test
         run: ant make-core-deps make-deps build test
+
+      - name: Spring Boot Tests
+        run: ant test-spring-boot-app
+
+      - name: Validate Classic Docker Image Build
+        run: docker build -f Dockerfile -t apache/manifoldcf:ci-standard .
+
+      - name: Validate Spring Boot Docker Image Build and Smoke Test
+        run: |
+          docker build -f Dockerfile.spring-boot -t apache/manifoldcf:ci-spring-boot .
+          docker run -d --name mcf-sb-ci -p 8345:8345 apache/manifoldcf:ci-spring-boot
+          cleanup() {
+            status=$?
+            if [ "$status" -ne 0 ]; then
+              docker logs mcf-sb-ci || true
+            fi
+            docker rm -f mcf-sb-ci || true
+            exit "$status"
+          }
+          trap cleanup EXIT
+          for i in $(seq 1 45); do
+            if curl -fsS http://localhost:8345/actuator/health >/dev/null 2>&1; then
+              break
+            fi
+            sleep 2
+          done
+          curl -fsS http://localhost:8345/actuator/health
+          curl -fsS http://localhost:8345/api/v2/health
+          curl -fsS -o /dev/null http://localhost:8345/ui/index.html
+          curl -fsS -u admin:admin -o /dev/null http://localhost:8345/api/v2/openapi
+          docker images apache/manifoldcf --format "table {{.Repository}}:{{.Tag}}\t{{.Size}}"
