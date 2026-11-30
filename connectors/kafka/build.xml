@@ -98,6 +98,41 @@
         </antcall>
         <antcall target="download-via-maven">
             <param name="target" value="test-materials"/>
+            <param name="project-path" value="org/apache/kafka"/>
+            <param name="artifact-version" value="${kafka.version}"/>
+            <param name="artifact-name" value="kafka-server"/>
+            <param name="artifact-type" value="jar"/>
+        </antcall>
+        <antcall target="download-via-maven">
+            <param name="target" value="test-materials"/>
+            <param name="project-path" value="org/apache/kafka"/>
+            <param name="artifact-version" value="${kafka.version}"/>
+            <param name="artifact-name" value="kafka-group-coordinator-api"/>
+            <param name="artifact-type" value="jar"/>
+        </antcall>
+        <antcall target="download-via-maven">
+            <param name="target" value="test-materials"/>
+            <param name="project-path" value="org/apache/kafka"/>
+            <param name="artifact-version" value="${kafka.version}"/>
+            <param name="artifact-name" value="kafka-transaction-coordinator"/>
+            <param name="artifact-type" value="jar"/>
+        </antcall>
+        <antcall target="download-via-maven">
+            <param name="target" value="test-materials"/>
+            <param name="project-path" value="org/apache/kafka"/>
+            <param name="artifact-version" value="${kafka.version}"/>
+            <param name="artifact-name" value="kafka-storage-api"/>
+            <param name="artifact-type" value="jar"/>
+        </antcall>
+        <antcall target="download-via-maven">
+            <param name="target" value="test-materials"/>
+            <param name="project-path" value="org/apache/kafka"/>
+            <param name="artifact-version" value="${kafka.version}"/>
+            <param name="artifact-name" value="kafka-tools-api"/>
+            <param name="artifact-type" value="jar"/>
+        </antcall>
+        <antcall target="download-via-maven">
+            <param name="target" value="test-materials"/>
             <param name="project-path" value="com/typesafe/scala-logging"/>
             <param name="artifact-version" value="3.9.5"/>
             <param name="artifact-name" value="scala-logging_3"/>
@@ -113,7 +148,7 @@
         <antcall target="download-via-maven">
             <param name="target" value="test-materials"/>
             <param name="project-path" value="org/apache/commons"/>
-            <param name="artifact-version" value="3.4"/>
+            <param name="artifact-version" value="3.19.0"/>
             <param name="artifact-name" value="commons-lang3"/>
             <param name="artifact-type" value="jar"/>
         </antcall>
@@ -203,6 +238,11 @@
             <include name="kafka-raft*.jar"/>
             <include name="kafka-storage*.jar"/>
             <include name="kafka-metadata*.jar"/>
+            <include name="kafka-server*.jar"/>
+            <include name="kafka-group-coordinator-api*.jar"/>
+            <include name="kafka-transaction-coordinator*.jar"/>
+            <include name="kafka-storage-api*.jar"/>
+            <include name="kafka-tools-api*.jar"/>
             <include name="scala-logging_3*.jar"/>
             <include name="commons-validator*.jar"/>
             <include name="scala-parser-combinators_2.13*.jar"/>
