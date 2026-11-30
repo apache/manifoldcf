@@ -16,7 +16,7 @@
 FROM eclipse-temurin:25-jre-resolute
 LABEL maintainer="The Apache ManifoldCF Project"
 
-ARG MCF_VERSION="2.31-SNAPSHOT"
+ARG MCF_VERSION="2.32-SNAPSHOT"
 
 ARG MCF_USER=manifoldcf
 ARG MCF_USER_ID=100001
@@ -43,7 +43,11 @@ COPY ${MCF_DIST}/lib/ ${MCF_HOME}/lib/
 COPY ${MCF_DIST}/multiprocess-file-example/ ${MCF_HOME}/multiprocess-file-example/
 COPY ${MCF_DIST}/multiprocess-zk-example/ ${MCF_HOME}/multiprocess-zk-example/
 COPY ${MCF_DIST}/obfuscation-utility/ ${MCF_HOME}/obfuscation-utility/
-COPY ${MCF_DIST}/web/war/ ${MCF_HOME}/web/war/
+COPY ${MCF_DIST}/web/war/mcf-api-service.war \
+     ${MCF_DIST}/web/war/mcf-authority-service.war \
+     ${MCF_DIST}/web/war/mcf-combined-service.war \
+     ${MCF_DIST}/web/war/mcf-crawler-ui.war \
+     ${MCF_HOME}/web/war/
 COPY ${MCF_DIST}/connectors.xml ${MCF_HOME}/
 COPY ${MCF_DIST}/DEPENDENCIES.txt ${MCF_HOME}/
 COPY ${MCF_DIST}/LICENSE.txt ${MCF_HOME}/

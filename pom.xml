@@ -642,6 +642,7 @@
                    <inputExclude>dist-license/DEPENDENCIES.txt</inputExclude>
                    <inputExclude>site/tmp/font/**</inputExclude>
                    <inputExclude>apache-manifoldcf-*/**</inputExclude>
+                   <inputExclude>src/main/docker/spring-boot/*.md</inputExclude>
                    <inputExclude>src/main/docker/JDK-25/*.md</inputExclude>
                    <inputExclude>src/main/docker/JDK-21/*.md</inputExclude>
                    <inputExclude>src/main/docker/JDK-11/*.md</inputExclude>

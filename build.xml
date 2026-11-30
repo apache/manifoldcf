@@ -593,7 +593,7 @@
         <arg value="-pl"/>
         <arg value="framework/spring-boot-app"/>
         <arg value="-am"/>
-        <arg value="package"/>
+        <arg value="install"/>
         <arg value="-DskipTests"/>
       </exec>
       <mkdir dir="dist/spring-boot-app"/>

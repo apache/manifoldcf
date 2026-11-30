@@ -93,6 +93,11 @@ jobs:
       
       - name: Update CHANGES.txt
         run: sed -i 's/${{ steps.releaseVersion.outputs.version }}-dev/Release ${{ steps.releaseVersion.outputs.version }}/g' CHANGES.txt;
+
+      - name: Update Spring Boot properties.xml with the new RC version
+        run: |
+          sed -i 's/${{ steps.releaseVersion.outputs.version }}-SNAPSHOT/${{ steps.releaseVersion.outputs.version }}/g' framework/example-spring-boot/properties.xml
+          sed -i 's/${{ steps.releaseVersion.outputs.version }}-SNAPSHOT/${{ steps.releaseVersion.outputs.version }}/g' framework/spring-boot-app/src/main/resources/properties.xml
       
       - name: Ant Build
         run: ant make-core-deps make-deps image
@@ -106,9 +111,15 @@ jobs:
           sed -i 's/${{ steps.releaseVersion.outputs.version }}-dev/${{ steps.releaseVersion.outputs.version }}/g' dist/example-proprietary/properties.xml;
           sed -i 's/${{ steps.releaseVersion.outputs.version }}-dev/${{ steps.releaseVersion.outputs.version }}/g' dist/multiprocess-file-example/properties.xml;
           sed -i 's/${{ steps.releaseVersion.outputs.version }}-dev/${{ steps.releaseVersion.outputs.version }}/g' dist/multiprocess-file-example-proprietary/properties.xml;
+          if [ -f dist/example-spring-boot/properties.xml ]; then
+            sed -i 's/${{ steps.releaseVersion.outputs.version }}-SNAPSHOT/${{ steps.releaseVersion.outputs.version }}/g' dist/example-spring-boot/properties.xml;
+            sed -i 's/${{ steps.releaseVersion.outputs.version }}-dev/${{ steps.releaseVersion.outputs.version }}/g' dist/example-spring-boot/properties.xml;
+          fi
       
       - name: Update Docker Image tag
-        run: sed -i 's/SNAPSHOT/${{ github.event.inputs.releasecandidatetag }}/g' Dockerfile;
+        run: |
+          sed -i 's/SNAPSHOT/${{ github.event.inputs.releasecandidatetag }}/g' Dockerfile
+          sed -i 's/SNAPSHOT/${{ github.event.inputs.releasecandidatetag }}/g' Dockerfile.spring-boot
           
       - name: RAT licence checks
         run: mvn -pl . apache-rat:check
@@ -122,7 +133,7 @@ jobs:
       - name: Commit and Push
         run: |
           find . -name 'pom.xml' -exec git add {} \;
-          git add CHANGES.txt build.xml Dockerfile
+          git add CHANGES.txt build.xml Dockerfile Dockerfile.spring-boot framework/example-spring-boot/properties.xml framework/spring-boot-app/src/main/resources/properties.xml
           git commit -am "Create ${{ github.event.inputs.releasecandidatetag }} tag for MCF ${{ steps.mavenProjectVersion.outputs.version }}"
           git push
       
@@ -315,3 +326,31 @@ jobs:
           push: true
           tags: apache/manifoldcf:latest,apache/manifoldcf:${{ steps.branchTag.outputs.tag }}
           labels: ${{ steps.meta.outputs.labels }}
+
+      - name: Docker meta (Spring Boot)
+        id: meta_springboot
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302
+        with:
+          images: apache/manifoldcf
+          labels: |
+            maintainer=Apache ManifoldCF Developers <dev@manifoldcf.apache.org>
+            org.opencontainers.image.title=Apache ManifoldCF (Spring Boot)
+            org.opencontainers.image.description=Apache ManifoldCF Spring Boot distribution with Modern Admin UI, REST API v2 (OpenAPI 3.x), legacy Crawler-UI, REST API v1, and Authority Service.
+            org.opencontainers.image.vendor=Apache Software Foundation
+            org.opencontainers.image.ref.name=manifoldcf
+            org.opencontainers.image.authors=Apache ManifoldCF Developers <dev@manifoldcf.apache.org>
+            org.opencontainers.image.url=https://hub.docker.com/r/apache/manifoldcf
+            org.opencontainers.image.source=https://github.com/apache/manifoldcf/blob/trunk/Dockerfile.spring-boot
+            org.opencontainers.image.documentation=https://hub.docker.com/r/apache/manifoldcf
+            org.opencontainers.image.version=${{ steps.branchTag.outputs.tag }}
+            org.opencontainers.image.licenses=Apache-2.0
+
+      - name: Build and push ManifoldCF Spring Boot Docker Image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        with:
+          context: .
+          file: Dockerfile.spring-boot
+          platforms: linux/amd64,linux/arm64/v8
+          push: true
+          tags: apache/manifoldcf:spring-boot,apache/manifoldcf:${{ steps.branchTag.outputs.tag }}-spring-boot
+          labels: ${{ steps.meta_springboot.outputs.labels }}
