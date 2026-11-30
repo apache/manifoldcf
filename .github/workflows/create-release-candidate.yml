@@ -160,7 +160,7 @@ jobs:
           cp CHANGES.txt apache-manifoldcf-${{ steps.releaseVersion.outputs.version }}.CHANGES.txt
       
       - name: Upload artifacts - KEYS - text format
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: apache-manifoldcf-${{ steps.releaseVersion.outputs.version }}.KEYS
           path: apache-manifoldcf-${{ steps.releaseVersion.outputs.version }}.KEYS
@@ -176,7 +176,7 @@ jobs:
           asset_content_type: text/plain
       
       - name: Upload artifacts - CHANGES
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: apache-manifoldcf-${{ steps.releaseVersion.outputs.version }}.CHANGES.txt
           path: apache-manifoldcf-${{ steps.releaseVersion.outputs.version }}.CHANGES.txt
@@ -192,7 +192,7 @@ jobs:
           asset_content_type: text/plain
       
       - name: Upload artifacts - Binary - zip format
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: apache-manifoldcf-${{ steps.releaseVersion.outputs.version }}-bin.zip
           path: apache-manifoldcf-${{ steps.releaseVersion.outputs.version }}-bin.zip
@@ -208,7 +208,7 @@ jobs:
           asset_content_type: application/zip
       
       - name: Upload artifacts - Binary - tar.gz format
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: apache-manifoldcf-${{ steps.releaseVersion.outputs.version }}-bin.tar.gz
           path: apache-manifoldcf-${{ steps.releaseVersion.outputs.version }}-bin.tar.gz
@@ -224,7 +224,7 @@ jobs:
           asset_content_type: application/gzip
       
       - name: Upload artifacts - Lib - tar.gz format
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: apache-manifoldcf-${{ steps.releaseVersion.outputs.version }}-lib.tar.gz
           path: apache-manifoldcf-${{ steps.releaseVersion.outputs.version }}-lib.tar.gz
@@ -240,7 +240,7 @@ jobs:
           asset_content_type: application/gzip
       
       - name: Upload artifacts - Lib - zip format
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: apache-manifoldcf-${{ steps.releaseVersion.outputs.version }}-lib.zip
           path: apache-manifoldcf-${{ steps.releaseVersion.outputs.version }}-lib.zip
@@ -256,7 +256,7 @@ jobs:
           asset_content_type: application/zip
       
       - name: Upload artifacts - Source code - tar.gz format
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: apache-manifoldcf-${{ steps.releaseVersion.outputs.version }}-src.tar.gz
           path: apache-manifoldcf-${{ steps.releaseVersion.outputs.version }}-src.tar.gz
@@ -272,7 +272,7 @@ jobs:
           asset_content_type: application/gzip
       
       - name: Upload artifacts - Source code - zip format
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: apache-manifoldcf-${{ steps.releaseVersion.outputs.version }}-src.zip
           path: apache-manifoldcf-${{ steps.releaseVersion.outputs.version }}-src.zip
