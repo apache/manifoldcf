@@ -27,14 +27,14 @@
 
     <property name="javax-activation.version" value="1.2.0"/>
     <property name="hsqldb.version" value="2.6.1"/>
-    <property name="jetty.version" value="12.1.8"/>
+    <property name="jetty.version" value="12.1.10"/>
     <property name="httpclient.version" value="4.5.13"/>
     <property name="httpmime.version" value="4.5.13"/>
     <property name="httpcore.version" value="4.4.15"/>
     <property name="xerces.version" value="2.12.2"/>
-    <property name="zookeeper.version" value="3.9.1"/>
+    <property name="zookeeper.version" value="3.9.5"/>
     <property name="metrics-core.version" value="4.2.21"/>
-    <property name="snappy-java.version" value="1.1.7.7"/>
+    <property name="snappy-java.version" value="1.1.10.9"/>
     <property name="mongodb-driver-sync.version" value="5.6.5"/>
     <property name="postgresql.version" value="42.7.4"/>
     <property name="axis.version" value="1.4"/>
@@ -47,7 +47,7 @@
     <property name="commons-collections4.version" value="4.6.0"/>
     <property name="commons-discovery.version" value="0.5"/>
     <property name="commons-el.version" value="1.0"/>
-    <property name="commons-fileupload.version" value="2.0.0-M2"/>
+    <property name="commons-fileupload.version" value="2.0.0-M4"/>
     <property name="commons-io.version" value="2.22.0"/>
     <property name="commons-lang.version" value="2.6"/>
     <property name="commons-lang3.version" value="3.19.0"/>
@@ -60,7 +60,7 @@
     <property name="avalon.version" value="4.3.1"/>
     <property name="ecj.version" value="3.39.0"/>
     <property name="fop.version" value="1.0"/>
-    <property name="tomcat.version" value="10.1.25"/>
+    <property name="tomcat.version" value="10.1.56"/>
     <property name="jaxb-api.version" value="2.3.0"/>
     <property name="jaxb-impl.version" value="2.3.0"/>
     <property name="jaxb-glassfish.version" value="2.3.5"/>
@@ -105,7 +105,7 @@
     <property name="stax-api.version" value="1.0.1"/>
     <property name="streambuffer.version" value="1.5.7"/>
     <property name="velocity-engine-core.version" value="2.3"/>
-    <property name="wss4j.version" value="1.5.12"/>
+    <property name="wss4j.version" value="1.6.19"/>
     <property name="xmlgraphics-commons.version" value="1.4"/>
     <property name="woodstox-core-asl.version" value="4.4.0"/>
     <property name="woodstox-core.version" value="6.2.8"/>
@@ -123,12 +123,12 @@
 	<property name="grpc.version" value="1.27.2"/>
     <property name="findbugs.version" value="3.0.2"/>
     <property name="j2objc.version" value="1.1"/>
-    <property name="jackson-core.version" value="2.21.2"/>
+    <property name="jackson-core.version" value="2.21.7"/>
     <property name="jetty-jsp-jdt.version" value="2.3.3"/>
     <property name="jetty-schemas.version" value="5.0"/>
     <property name="alfresco-indexer.version" value="0.8.1"/>
     <property name="gson.version" value="2.8.0"/>
-    <property name="guava.version" value="21.0"/>
+    <property name="guava.version" value="33.7.2-jre"/>
     <property name="mockito.version" value="5.20.0"/>
 	<property name="bytebuddy.version" value="1.17.7"/>
     <property name="wiremock.version" value="3.13.1"/>
@@ -165,20 +165,20 @@
     <property name="metadata-extractor.version" value="2.22.0"/>
     <property name="java-libpst.version" value="0.9.3"/>
     <property name="commons-httpclient.version" value="3.1"/>
-    <property name="jackson-databind.version" value="2.21.2"/>
+    <property name="jackson-databind.version" value="2.21.7"/>
     <property name="jackson-annotations.version" value="2.21"/>
     <property name="spring-boot.version" value="4.2.0"/>
     <property name="springdoc-openapi.version" value="3.2.1"/>
-    <property name="resteasy.client.version" value="3.0.16.Final"/>
+    <property name="resteasy.client.version" value="3.14.0.Final"/>
     <property name="jsoup.version" value="1.23.2"/>
-    <property name="hadoop.version" value="3.3.6"/>
-    <property name="aws-sdk.version" value="1.9.0"/>
+    <property name="hadoop.version" value="3.4.0"/>
+    <property name="aws-sdk.version" value="1.12.780"/>
     <property name="joda-time.version" value="2.9.7"/>
     <property name="junrar.version" value="8.1.2"/>
     <property name="jwarc.version" value="0.37.0"/>
     <property name="jackcess.version" value="5.0.4"/>
     <property name="jackcess-encrypt.version" value="5.0.2"/>
-    <property name="opennlp.version" value="1.9.4"/>
+    <property name="opennlp.version" value="1.9.5"/>
     <property name="cxf.version" value="3.5.9"/>
     <property name="policy.version" value="2.7.6"/>
     <property name="gmbal.version" value="4.0.0"/>
@@ -2408,7 +2408,7 @@ Use Apache Forrest version forrest-0.9-dev or higher.
         <antcall target="download-via-maven">
             <param name="target" value="lib"/>
             <param name="project-path" value="org/apache/kafka"/>
-            <param name="artifact-version" value="3.6.2"/>
+            <param name="artifact-version" value="3.9.2"/>
             <param name="artifact-name" value="kafka-clients"/>
             <param name="artifact-type" value="jar"/>
         </antcall>
@@ -2747,7 +2747,7 @@ Use Apache Forrest version forrest-0.9-dev or higher.
             <antcall target="download-via-maven">
             <param name="target" value="lib"/>
             <param name="project-path" value="io/netty"/>
-            <param name="artifact-version" value="4.1.100.Final"/>
+            <param name="artifact-version" value="4.1.137.Final"/>
             <param name="artifact-name" value="netty-handler"/>
             <param name="artifact-type" value="jar"/>
         </antcall>

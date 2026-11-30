@@ -87,7 +87,7 @@
     <dependency>
       <groupId>org.apache.ws.security</groupId>
       <artifactId>wss4j</artifactId>
-      <version>1.5.12</version>
+      <version>${wss4j.version}</version>
     </dependency>
     <dependency>
       <groupId>org.apache.axis</groupId>
