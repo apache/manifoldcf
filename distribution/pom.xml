@@ -305,11 +305,6 @@
     </dependency>
     <dependency>
       <groupId>${project.groupId}</groupId>
-      <artifactId>mcf-sharepoint-connector</artifactId>
-      <version>${project.version}</version>
-    </dependency>
-    <dependency>
-      <groupId>${project.groupId}</groupId>
       <artifactId>mcf-slack-connector</artifactId>
       <version>${project.version}</version>
     </dependency>

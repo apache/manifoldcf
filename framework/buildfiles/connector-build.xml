@@ -249,7 +249,6 @@
             <include name="jakarta.ws.rs-api*.jar"/>
         </fileset>
         <fileset dir="${mcf-dist}/connector-common-lib">
-            <include name="axis*.jar"/>
             <include name="saaj*.jar"/>
             <include name="wsdl4j*.jar"/>
             <include name="wss4j*.jar"/>
@@ -487,7 +486,6 @@
         <java classname="org.apache.axis.wsdl.WSDL2Java" fork="true">
             <classpath>
                 <fileset dir="${mcf-dist}/connector-common-lib">
-                    <include name="axis*.jar"/>
                     <include name="saaj*.jar"/>
                     <include name="wsdl*.jar"/>
                     <include name="jakarta.mail-api*.jar"/>
@@ -578,7 +576,6 @@
                 	<include name="jaxb-runtime*.jar"/>
                 </fileset>
                 <fileset dir="${mcf-dist}/connector-common-lib">
-                    <include name="axis*.jar"/>
                     <include name="saaj*.jar"/>
                     <include name="wsdl*.jar"/>
                     <include name="jakarta.activation-api*.jar"/>
@@ -796,7 +793,6 @@
         <!-- mkdir dir="dist/lib"/>
         <copy todir="dist/lib">
             <fileset dir="${mcf-dist}/lib">
-                <include name="axis*.jar"/>
                 <include name="saaj*.jar"/>
                 <include name="wsdl*.jar"/>
                 <include name="jakarta.activation-api*.jar"/>

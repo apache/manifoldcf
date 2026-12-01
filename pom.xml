@@ -54,7 +54,6 @@
     <jetty-schemas.version>5.0</jetty-schemas.version>
     <mail.version>2.1.3</mail.version>
     <activation.version>2.1.3</activation.version>
-    <axis.version>1.4</axis.version>
     <wsdl4j.version>1.6.2</wsdl4j.version>
     <castor.version>1.0.5</castor.version>
     <commons-codec.version>1.19.0</commons-codec.version>
@@ -686,7 +685,7 @@
                    <inputExclude>dist/**</inputExclude>
                    <inputExclude>/lib/elasticsearch/**</inputExclude>
                    <inputExclude>/lib/elasticsearch-*/*</inputExclude>
-                   <inputExclude>/lib/sharepoint-**/**</inputExclude>
+                   <inputExclude>legacy-connectors/**</inputExclude>
                    <inputExclude>/lib/solr-*/**</inputExclude>
                    <inputExclude>build/download/**</inputExclude>
                    <inputExclude>build/download/**</inputExclude>
