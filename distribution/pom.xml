@@ -28,6 +28,10 @@
   <name>ManifoldCF - Distribution</name>
   <packaging>pom</packaging>
 
+  <properties>
+    <maven.deploy.skip>true</maven.deploy.skip>
+  </properties>
+
   <dependencies>
     <!-- Framework modules -->
     <dependency>
