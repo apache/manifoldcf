@@ -203,7 +203,6 @@
             <include name="castor*.jar"/>
             <include name="jakarta.mail-api*.jar"/>
             <include name="commons-discovery*.jar"/>
-            <include name="axis*.jar"/>
             <include name="wss4j*.jar"/>
             <include name="saaj*.jar"/>
             <include name="wsdl4j*.jar"/>
@@ -1802,7 +1801,6 @@
                 <include name="castor*.jar"/>
                 <include name="geronimo-javamail_1.4_spec*.jar"/>
                 <include name="commons-discovery*.jar"/>
-                <include name="axis*.jar"/>
                 <include name="wss4j*.jar"/>
                 <include name="saaj*.jar"/>
                 <include name="wsdl4j*.jar"/>

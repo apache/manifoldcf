@@ -3,6 +3,9 @@ ManifoldCF Change Log
 
 
 ======================= Dev 2.32 =============================
+CONNECTORS-1798: Move legacy SharePoint SOAP connector to legacy-connectors and remove Apache Axis 1.4 from Ant and Maven builds
+(Piergiorgio Lucidi)
+
 CONNECTORS-1797: Modernize and improve Apache ManifoldCF SDK (Java 25, MCF 2.31/2.32 Spring Boot support, bug fixes, and DX improvements)
 (Piergiorgio Lucidi)
 

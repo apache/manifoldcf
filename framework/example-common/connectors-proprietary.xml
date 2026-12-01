@@ -57,8 +57,6 @@
   <mappingconnector name="LDAP mapper" class="org.apache.manifoldcf.authorities.mappers.ldap.LDAPMapper"/>
     
     <!-- Add your authority connectors here -->
-  <authorityconnector name="SharePoint/Native" class="org.apache.manifoldcf.authorities.authorities.sharepoint.SharePointAuthority"/>
-  <authorityconnector name="SharePoint/ActiveDirectory" class="org.apache.manifoldcf.authorities.authorities.sharepoint.SharePointADAuthority"/>
   <authorityconnector name="Nuxeo" class="org.apache.manifoldcf.authorities.authorities.nuxeo.NuxeoAuthorityConnector"/>
   <authorityconnector name="Null" class="org.apache.manifoldcf.authorities.authorities.nullauthority.NullAuthority"/>
   <authorityconnector name="New Generic" class="org.apache.manifoldcf.authorities.authorities.newgeneric.NewGenericAuthority"/>
@@ -77,7 +75,6 @@
   <repositoryconnector name="Wiki" class="org.apache.manifoldcf.crawler.connectors.wiki.WikiConnector"/>
   <repositoryconnector name="Web" class="org.apache.manifoldcf.crawler.connectors.webcrawler.WebcrawlerConnector"/>
   <repositoryconnector name="Solr" class="org.apache.manifoldcf.crawler.connectors.solr.SolrIngesterConnector"/>
-  <repositoryconnector name="SharePoint" class="org.apache.manifoldcf.crawler.connectors.sharepoint.SharePointRepository"/>
   <repositoryconnector name="RSS" class="org.apache.manifoldcf.crawler.connectors.rss.RSSConnector"/>
   <repositoryconnector name="Nuxeo" class="org.apache.manifoldcf.crawler.connectors.nuxeo.NuxeoRepositoryConnector"/>
   <!--repositoryconnector name="LiveLink" class="org.apache.manifoldcf.crawler.connectors.livelink.LivelinkConnector"/-->
