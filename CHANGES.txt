@@ -3,6 +3,21 @@ ManifoldCF Change Log
 
 
 ======================= Dev 2.32 =============================
+CONNECTORS-1797: Modernize and improve Apache ManifoldCF SDK (Java 25, MCF 2.31/2.32 Spring Boot support, bug fixes, and DX improvements)
+(Piergiorgio Lucidi)
+
+CONNECTORS-1796: Enable and populate the official Apache ManifoldCF technical Wiki on GitHub
+(Piergiorgio Lucidi)
+
+CONNECTORS-1793: Implement Modern Admin Console UI with full Legacy Crawler-UI parity and REST API v2 integration
+(Piergiorgio Lucidi)
+
+CONNECTORS-1785: REST API v2 & OpenAPI Specification: Complete REST Transition and Enable Configuration-as-Code
+(Piergiorgio Lucidi)
+
+CONNECTORS-1495: Brand new website
+(Piergiorgio Lucidi)
+
 CONNECTORS-1788: Upgrade Apache Tika to version 4.2.0
 (Piergiorgio Lucidi)
 
