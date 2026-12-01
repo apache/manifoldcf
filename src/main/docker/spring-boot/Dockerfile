@@ -51,7 +51,7 @@ COPY --chown=${MCF_USER_ID}:${MCF_GROUP_ID} ${MCF_DIST}/README.txt ${MCF_HOME}/
 
 RUN set -ex; \
     chmod +x "${MCF_HOME}/example-spring-boot/start.sh"; \
-    rm -f "${MCF_HOME}/example-spring-boot"/dbname.*
+    rm -rf "${MCF_HOME}/example-spring-boot"/dbname.*
 
 LABEL maintainer="Apache ManifoldCF Developers <dev@manifoldcf.apache.org>"
 LABEL org.opencontainers.image.title="Apache ManifoldCF (Spring Boot)"
