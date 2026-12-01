@@ -283,7 +283,7 @@
     <target name="compile-connector-common" depends="compile-core,compile-agents,compile-ui-core">
         <mkdir dir="build/connector-common/classes"/>
         <copy todir="build/connector-common/classes">
-            <fileset dir="connector-common/src/main/resources"/>
+            <fileset dir="connector-common/src/main/resources" erroronmissingdir="false"/>
         </copy>
         <javac srcdir="connector-common/src/main/java" destdir="build/connector-common/classes" deprecation="true" target="25" source="25" debug="true" encoding="utf-8" debuglevel="lines,vars,source">
             <classpath>
