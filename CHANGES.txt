@@ -2,7 +2,7 @@ ManifoldCF Change Log
 
 
 
-======================= Dev 2.32 =============================
+======================= Release 2.32 =============================
 CONNECTORS-1798: Move legacy SharePoint SOAP connector to legacy-connectors and remove Apache Axis 1.4 from Ant and Maven builds
 (Piergiorgio Lucidi)
 
