@@ -17,6 +17,8 @@
 package org.apache.manifoldcf.agents.output.kafka;
 
 import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.net.Socket;
 import java.util.Properties;
 import org.apache.kafka.common.utils.Time;
 import kafka.server.KafkaConfig;
@@ -33,6 +35,7 @@ public class KafkaLocal {
     //start local zookeeper
     System.out.println("starting local zookeeper...");
     zookeeper = new ZooKeeperLocal(zkProperties);
+    waitForZooKeeper(zkProperties);
     System.out.println("done");
 
     //start local kafka broker
@@ -41,6 +44,25 @@ public class KafkaLocal {
 
     kafka.startup();
     System.out.println("done");
+  }
+
+  private void waitForZooKeeper(Properties zkProperties) throws IOException, InterruptedException {
+    String host = zkProperties.getProperty("clientPortAddress", "localhost");
+    int port = Integer.parseInt(zkProperties.getProperty("clientPort", "2181"));
+    long deadline = System.nanoTime() + 15_000_000_000L;
+    IOException lastFailure = null;
+
+    while (System.nanoTime() < deadline) {
+      try (Socket socket = new Socket()) {
+        socket.connect(new InetSocketAddress(host, port), 200);
+        return;
+      } catch (IOException e) {
+        lastFailure = e;
+        Thread.sleep(100);
+      }
+    }
+
+    throw new IOException("ZooKeeper did not become available at " + host + ":" + port, lastFailure);
   }
 
   public void stop() {

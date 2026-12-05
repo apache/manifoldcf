@@ -130,6 +130,11 @@
               </artifactItems>
             </configuration>
           </execution>
+          <execution>
+            <goals>
+              <goal>properties</goal>
+            </goals>
+          </execution>
         </executions>
       </plugin>
 
@@ -141,7 +146,9 @@
             <exclude>**/*Postgresql*.java</exclude>
             <exclude>**/*MySQL*.java</exclude>
           </excludes>
-          <forkMode>always</forkMode>
+          <forkCount>1</forkCount>
+          <reuseForks>false</reuseForks>
+          <argLine>--enable-preview -javaagent:${org.mockito:mockito-core:jar}</argLine>
           <workingDirectory>target/test-output</workingDirectory>
         </configuration>
       </plugin>
@@ -150,6 +157,7 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-failsafe-plugin</artifactId>
         <configuration>
+          <argLine>--enable-preview -javaagent:${org.mockito:mockito-core:jar}</argLine>
           <systemPropertyVariables>
             <crawlerWarPath>../dependency/mcf-crawler-ui.war</crawlerWarPath>
             <authorityserviceWarPath>../dependency/mcf-authority-service.war</authorityserviceWarPath>
@@ -159,7 +167,8 @@
             <exclude>**/*Postgresql*.java</exclude>
             <exclude>**/*MySQL*.java</exclude>
           </excludes>
-          <forkMode>always</forkMode>
+          <forkCount>1</forkCount>
+          <reuseForks>false</reuseForks>
           <workingDirectory>target/test-output</workingDirectory>
         </configuration>
         <executions>
@@ -238,6 +247,12 @@
     </dependency>
     <dependency>
       <groupId>org.apache.kafka</groupId>
+      <artifactId>kafka-server</artifactId>
+      <version>${kafka.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.kafka</groupId>
       <artifactId>kafka-server-common</artifactId>
       <version>${kafka.version}</version>
       <scope>test</scope>
@@ -257,6 +272,12 @@
     <dependency>
       <groupId>org.apache.kafka</groupId>
       <artifactId>kafka-storage</artifactId>
+      <version>${kafka.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.kafka</groupId>
+      <artifactId>kafka-storage-api</artifactId>
       <version>${kafka.version}</version>
       <scope>test</scope>
     </dependency>

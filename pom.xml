@@ -536,7 +536,6 @@
           <artifactId>maven-failsafe-plugin</artifactId>
           <version>${maven-failsafe-plugin.version}</version>
           <configuration>
-            <skipTests>${skipTests}</skipTests>
             <skipITs>${skipITs}</skipITs>
             <argLine>--enable-preview</argLine>
           </configuration>
