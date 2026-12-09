@@ -99,7 +99,7 @@ jobs:
           echo "version=${1##*-}" >> $GITHUB_OUTPUT
           
       - name: Checkout for legacy versions of ManifoldCF
-        uses: actions/checkout@v4.2.2
+        uses: actions/checkout@v7.0.1
         with:
           ref: release-${{ steps.mcf.outputs.release }}
       
@@ -197,7 +197,7 @@ jobs:
           echo "version=${1##*-}" >> $GITHUB_OUTPUT
 
       - name: Checkout the specific Dockerfile
-        uses: actions/checkout@v4.2.2
+        uses: actions/checkout@v7.0.1
         with:
           sparse-checkout: |
             src/main/docker/JDK-${{ steps.jdk.outputs.version }}/Dockerfile
