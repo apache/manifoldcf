@@ -2,7 +2,7 @@ ManifoldCF Change Log
 
 
 
-======================= Dev 2.32 =============================
+======================= Release 2.32 =============================
 UPGRADE NOTES (2.31 or earlier -> 2.32):
 - Legacy SharePoint SOAP Connector Removal (CONNECTORS-1798):
   The legacy SharePoint SOAP connector classes
