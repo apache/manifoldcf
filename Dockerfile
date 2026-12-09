@@ -29,8 +29,9 @@ ARG MCF_PORT=8345
 
 ARG MCF_DIST=dist
 
-RUN apt-get update && apt-get install -y iputils-ping && \
-    apt-get install -y dnsutils
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends iputils-ping dnsutils curl && \
+    rm -rf /var/lib/apt/lists/*
 
 #Below the specific COPY instructions to configure a distribution without propprietary artifacts and plugins
 

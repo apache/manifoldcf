@@ -3,6 +3,30 @@ ManifoldCF Change Log
 
 
 ======================= Dev 2.32 =============================
+UPGRADE NOTES (2.31 or earlier -> 2.32):
+- Legacy SharePoint SOAP Connector Removal (CONNECTORS-1798):
+  The legacy SharePoint SOAP connector classes
+  (org.apache.manifoldcf.crawler.connectors.sharepoint.SharePointRepository,
+  org.apache.manifoldcf.authorities.authorities.sharepoint.SharePointADAuthority,
+  and org.apache.manifoldcf.authorities.authorities.sharepoint.SharePointAuthority)
+  have been moved to legacy-connectors and are no longer included in the
+  distribution. When upgrading an existing database from 2.31 or earlier,
+  stale registrations left in the database will cause startup to fail with
+  "No connector class ... was found". Before starting 2.32, remove any stale
+  SharePoint rows from the `connectors` and `authconnectors` tables (and any
+  jobs/connections referencing them):
+    DELETE FROM connectors WHERE classname LIKE 'org.apache.manifoldcf.crawler.connectors.sharepoint.%';
+    DELETE FROM authconnectors WHERE classname LIKE 'org.apache.manifoldcf.authorities.authorities.sharepoint.%';
+- API Authentication Enabled by Default:
+  The REST API now requires authentication by default. If
+  `org.apache.manifoldcf.apilogin.name` / `org.apache.manifoldcf.apilogin.password`
+  (or obfuscated equivalent) are not explicitly configured in `properties.xml`,
+  the API falls back to the UI login credentials (`org.apache.manifoldcf.login.*`).
+  Existing API clients and healthchecks that previously called the API
+  anonymously will now receive HTTP 401 and must either authenticate (via
+  POST /mcf-api-service/json/LOGIN or HTTP Basic / session auth) or configure
+  explicit `org.apache.manifoldcf.apilogin.*` properties.
+
 CONNECTORS-1798: Move legacy SharePoint SOAP connector to legacy-connectors and remove Apache Axis 1.4 from Ant and Maven builds
 (Piergiorgio Lucidi)
 

@@ -22,9 +22,10 @@ export mcfVersion=$(mvn help:evaluate -Dexpression=project.version -q -DforceStd
 export currentMavenVersion="$mcfVersion"
 export suffixToRemove="SNAPSHOT"
 export branchVersion=${currentMavenVersion%$suffixToRemove}
+export releaseVersion=${branchVersion%-}
 
 #Update all the Maven modules with the new version
-mvn versions:set -DnewVersion=$mcfVersion -DremoveSnapshot -DgenerateBackupPoms=false
+mvn versions:set -DnewVersion=$releaseVersion -DgenerateBackupPoms=false
 
 #Update Ant script with the new RC version
 sed -i -e 's/"$mcfVersion"-dev/"$mcfVersion"/g' build.xml;
