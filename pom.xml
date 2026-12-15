@@ -63,7 +63,7 @@
     <commons-fileupload.version>2.0.0-M4</commons-fileupload.version>
     <commons-discovery.version>0.5</commons-discovery.version>
     <httpcomponent.httpclient.version>4.5.13</httpcomponent.httpclient.version>
-    <httpcomponent.httpcore.version>4.4.15</httpcomponent.httpcore.version>
+    <httpcomponent.httpcore.version>4.4.16</httpcomponent.httpcore.version>
     <httpcomponent.httpmime.version>4.5.13</httpcomponent.httpmime.version>
     <solr.version>9.1.0</solr.version>
     <noggit.version>0.8</noggit.version>
