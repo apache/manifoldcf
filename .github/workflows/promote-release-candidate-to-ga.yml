@@ -1,0 +1,140 @@
+# Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#   http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing,
+# software distributed under the License is distributed on an
+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+# KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations
+# under the License.
+
+name: Promote Release Candidate to GA
+run-name: ${{ github.actor }} is promoting ${{ github.event.inputs.rc_tag }} to GA ${{ github.event.inputs.ga_version }}
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      rc_tag:
+        description: 'Approved Release Candidate tag (e.g. 2.32-RC2)'
+        required: true
+        type: string
+      ga_version:
+        description: 'GA version (e.g. 2.32)'
+        required: true
+        type: string
+
+concurrency:
+  group: promote-release-candidate-to-ga
+  cancel-in-progress: false
+
+jobs:
+  promoteReleaseCandidateToGA:
+    if: github.repository == 'apache/manifoldcf'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Validate inputs
+        env:
+          RC_TAG: ${{ inputs.rc_tag }}
+          GA_VERSION: ${{ inputs.ga_version }}
+        run: |
+          if [[ ! "$RC_TAG" =~ ^[0-9]+\.[0-9]+-RC[0-9]+$ ]]; then
+            echo "Invalid RC tag: $RC_TAG. Expected format: 2.32-RC2"
+            exit 1
+          fi
+          if [[ ! "$GA_VERSION" =~ ^[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid GA version: $GA_VERSION. Expected format: 2.32"
+            exit 1
+          fi
+          if [[ "$RC_TAG" != "${GA_VERSION}-RC"* ]]; then
+            echo "RC tag $RC_TAG does not match GA version $GA_VERSION"
+            exit 1
+          fi
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f
+        with:
+          username: ${{ secrets.DOCKERHUB_USER }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Read RC image digests
+        id: rc_digests
+        env:
+          RC_TAG: ${{ inputs.rc_tag }}
+        run: |
+          standard_digest=$(docker buildx imagetools inspect --format '{{.Manifest.Digest}}' "apache/manifoldcf:${RC_TAG}")
+          springboot_digest=$(docker buildx imagetools inspect --format '{{.Manifest.Digest}}' "apache/manifoldcf:${RC_TAG}-spring-boot")
+          for digest in "$standard_digest" "$springboot_digest"; do
+            if [[ ! "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+              echo "Could not resolve a valid digest: $digest"
+              exit 1
+            fi
+          done
+          echo "standard_digest=$standard_digest" >> "$GITHUB_OUTPUT"
+          echo "springboot_digest=$springboot_digest" >> "$GITHUB_OUTPUT"
+          echo "Standard image digest: $standard_digest"
+          echo "Spring Boot image digest: $springboot_digest"
+
+      - name: Create GA tags from RC digests
+        env:
+          GA_VERSION: ${{ inputs.ga_version }}
+          STANDARD_DIGEST: ${{ steps.rc_digests.outputs.standard_digest }}
+          SPRINGBOOT_DIGEST: ${{ steps.rc_digests.outputs.springboot_digest }}
+        run: |
+          docker buildx imagetools create \
+            --tag "apache/manifoldcf:${GA_VERSION}" \
+            --tag "apache/manifoldcf:latest" \
+            "apache/manifoldcf@${STANDARD_DIGEST}"
+          docker buildx imagetools create \
+            --tag "apache/manifoldcf:${GA_VERSION}-spring-boot" \
+            --tag "apache/manifoldcf:spring-boot" \
+            "apache/manifoldcf@${SPRINGBOOT_DIGEST}"
+
+      - name: Verify GA tags
+        env:
+          GA_VERSION: ${{ inputs.ga_version }}
+          STANDARD_DIGEST: ${{ steps.rc_digests.outputs.standard_digest }}
+          SPRINGBOOT_DIGEST: ${{ steps.rc_digests.outputs.springboot_digest }}
+        run: |
+          check_digest() {
+            local tag="$1"
+            local expected="$2"
+            local actual
+            actual=$(docker buildx imagetools inspect --format '{{.Manifest.Digest}}' "apache/manifoldcf:${tag}")
+            if [[ "$actual" != "$expected" ]]; then
+              echo "Tag apache/manifoldcf:${tag} points to ${actual}, expected ${expected}"
+              exit 1
+            fi
+            echo "Tag apache/manifoldcf:${tag} points to ${actual}"
+          }
+          check_digest "${GA_VERSION}" "${STANDARD_DIGEST}"
+          check_digest "latest" "${STANDARD_DIGEST}"
+          check_digest "${GA_VERSION}-spring-boot" "${SPRINGBOOT_DIGEST}"
+          check_digest "spring-boot" "${SPRINGBOOT_DIGEST}"
+
+      - name: Record promoted digests
+        env:
+          RC_TAG: ${{ inputs.rc_tag }}
+          GA_VERSION: ${{ inputs.ga_version }}
+          STANDARD_DIGEST: ${{ steps.rc_digests.outputs.standard_digest }}
+          SPRINGBOOT_DIGEST: ${{ steps.rc_digests.outputs.springboot_digest }}
+        run: |
+          {
+            echo "### Promoted \`apache/manifoldcf:${RC_TAG}\` to GA \`${GA_VERSION}\`"
+            echo ""
+            echo "| Image | Tags | Digest |"
+            echo "| --- | --- | --- |"
+            echo "| Standard | \`${GA_VERSION}\`, \`latest\` | \`${STANDARD_DIGEST}\` |"
+            echo "| Spring Boot | \`${GA_VERSION}-spring-boot\`, \`spring-boot\` | \`${SPRINGBOOT_DIGEST}\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
